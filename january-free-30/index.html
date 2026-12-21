@@ -639,94 +639,99 @@ details.seq>summary:hover{border-color:var(--orange)}
   <div class="msg">
     <div class="msg-head"><div class="type"><i>Email</i>Email 1</div><div class="when">Day 1 · Monday</div></div>
     <div class="msg-body">
-      <div class="subject"><span>Subject:</span>30 days on us (no catch, no games)</div>
+      <div class="subject"><span>Subject:</span>30 days of free training at <span class="mt">{{location.name}}</span></div>
       <p>Hi <span class="mt">{{contact.first_name}}</span>,</p>
-      <p>Happy New Year! Quick question for you…</p>
-      <p>Been looking for an excuse to finally get started? Or just wondering what working with a coach is actually like?</p>
-      <p>Here it is: this January we're giving a <em>very</em> limited number of folks 30 days of training at <span class="mt">{{location.name}}</span>, completely free. No catch, no games. You train like a member from day one, coaching and all.</p>
-      <p>Maybe you've tried it on your own before. A few good weeks, then life happens and the routine falls apart. Totally normal (and exactly why having a coach in your corner changes things).</p>
-      <p>We've only got <span class="mt">{{custom_values.f30_spots}}</span> spots, and our email list gets first dibs before we share it anywhere else.</p>
-      <p>👉 Want one? Just reply here and I'll get you all the details :)</p>
-      <p>Let's make this the year!</p>
+      <p>Happy New Year! I wanted you to hear this before anyone else:</p>
+      <p>This January we're giving a small number of people 30 days of training at <span class="mt">{{location.name}}</span>, completely free.</p>
+      <p>For 30 days you'd:</p>
+      <ul>
+        <li>Train with our coaches like a full member, from day one</li>
+        <li>Get a plan built around your goals (and any aches or old injuries)</li>
+        <li>Have someone in your corner keeping you on track</li>
+      </ul>
+      <p>No catch, no games. If it's not for you, you walk away and never pay a penny.</p>
+      <p>If you've wanted to get in shape but didn't know where to start, or you've tried on your own before and it didn't stick, this is the easiest way to see what training with a coach is actually like.</p>
+      <p>We only have room for <span class="mt">{{custom_values.f30_spots}}</span> people to take us up on this in January, and our email list hears about it first.</p>
+      <p>👉 Want one? Reply <strong>“YES”</strong> and I'll send you the details :)</p>
       <p><span class="mt">{{user.first_name}}</span>, <span class="mt">{{location.name}}</span></p>
     </div>
   </div>
 
   <div class="msg">
     <div class="msg-head"><div class="type"><i class="sms">SMS</i>Text 1</div><div class="when">Day 1 · same day as Email 1</div></div>
-    <div class="msg-body"><p>Happy New Year <span class="mt">{{contact.first_name}}</span>! <span class="mt">{{user.first_name}}</span> at <span class="mt">{{location.name}}</span> here :) Been looking for an excuse to get started? We're giving a few folks 30 days of training completely free this January. No catch, no games. Want me to save you a spot?</p></div>
+    <div class="msg-body"><p>Happy New Year <span class="mt">{{contact.first_name}}</span>! It's <span class="mt">{{user.first_name}}</span> from <span class="mt">{{location.name}}</span> :) This January we're giving a few people 30 days of training with our coaches, completely free. No catch, no games. Want me to save you a spot?</p></div>
   </div>
 
   <h3 class="big">Past clients</h3>
   <div class="msg">
     <div class="msg-head"><div class="type"><i>Email</i>Email 1 · past clients</div><div class="when">Day 1 · Monday</div></div>
     <div class="msg-body">
-      <div class="subject"><span>Subject:</span>We miss you! (30 days on us)</div>
+      <div class="subject"><span>Subject:</span>Come back for 30 days, on us</div>
       <p>Hi <span class="mt">{{contact.first_name}}</span>,</p>
-      <p>Happy New Year! We've genuinely missed having you around <span class="mt">{{location.name}}</span>.</p>
-      <p>If getting back into a routine is on your list this year, we'd love to have you back, and we're making it super easy: your first 30 days back are completely on us. No catch, no games. Come say hi to the crew and train like you never left.</p>
-      <p>Whatever pulled you away, zero judgment here. Life happens! What matters is what's next.</p>
-      <p>We've only got <span class="mt">{{custom_values.f30_spots}}</span> January spots and I wanted you to hear about it before anybody else.</p>
-      <p>👉 Just reply here and I'll save you one :)</p>
+      <p>Happy New Year! We've missed seeing you at <span class="mt">{{location.name}}</span>.</p>
+      <p>If getting back into a routine is one of your goals this year, we'd love to help, so we're making it easy: come back and train with us for 30 days, completely free.</p>
+      <p>You'd get our coaches, a plan built around where you're at right now, and zero pressure. No catch, no games. If it's not the right fit, you never pay a penny.</p>
+      <p>And whatever pulled you away, no judgment here. Life happens!</p>
+      <p>We only have room for <span class="mt">{{custom_values.f30_spots}}</span> people to take us up on this in January, and I wanted you to hear about it first.</p>
+      <p>👉 Reply <strong>“YES”</strong> and I'll save you one :)</p>
       <p><span class="mt">{{user.first_name}}</span>, <span class="mt">{{location.name}}</span></p>
     </div>
   </div>
 
   <div class="msg">
     <div class="msg-head"><div class="type"><i class="sms">SMS</i>Text 1 · past clients</div><div class="when">Day 1 · same day as Email 1</div></div>
-    <div class="msg-body"><p>Hey <span class="mt">{{contact.first_name}}</span>! <span class="mt">{{user.first_name}}</span> at <span class="mt">{{location.name}}</span> here, Happy New Year! We miss having you around, so your first 30 days back are on us this January (no catch!). Want me to save you a spot? :)</p></div>
+    <div class="msg-body"><p>Hey <span class="mt">{{contact.first_name}}</span>! <span class="mt">{{user.first_name}}</span> from <span class="mt">{{location.name}}</span> here, Happy New Year! We'd love to have you back, so we're giving you 30 days of training here, completely free (no catch!). Want me to save you a spot? :)</p></div>
   </div>
 
   <h3 class="big">Both lists from here</h3>
   <div class="msg">
     <div class="msg-head"><div class="type"><i>Email</i>Email 2</div><div class="when">Follow-up · that Friday</div></div>
     <div class="msg-body">
-      <div class="subject"><span>Subject:</span>Worst case? 30 days of free training</div>
+      <div class="subject"><span>Subject:</span>How the free 30 days works</div>
       <p>Hi <span class="mt">{{contact.first_name}}</span>,</p>
-      <p>Quick follow up on our free 30 days, because I know “free” usually comes with a catch. This one doesn't.</p>
-      <p>Here's exactly how it works:</p>
-      <ul>
-        <li>You come in for a quick roadmap session w/ a coach so we know your goals (and anything that's been bugging you, like a cranky knee or back).</li>
-        <li>You train like a member for 30 days, coaching and all. Use and abuse it :)</li>
-        <li>We take a card to set up your profile, your first bill is $0, and we tell you the exact date of your first payment.</li>
-        <li>Not for you? Just let us know before that date and you never pay a penny.</li>
-      </ul>
-      <p><strong>Your worst case scenario:</strong> you train with us free for 30 days and learn some things you can take off and do on your own to finally hit your health and fitness goals this year.</p>
-      <p><strong>Your best case scenario:</strong> you find your new fitness family and change your life forever.</p>
-      <p>Pretty good deal either way, right?</p>
-      <p>Want in? Just reply here and I'll get you scheduled!</p>
+      <p>Quick follow-up, because “free” usually comes with fine print. Here's exactly how our free 30 days of training works:</p>
+      <ol>
+        <li>You book a quick roadmap session with one of our coaches. We talk about your goals, your schedule and anything that's been bugging you (like a cranky knee or back).</li>
+        <li>You train with us for 30 days like a full member. Use and abuse it :)</li>
+        <li>We put a card on file to set up your account. Your first bill is $0, and we tell you the exact date your membership would start.</li>
+        <li>Not for you? Let us know before that date and you never pay a penny.</li>
+      </ol>
+      <p><strong>Your worst case:</strong> you get 30 days of free coaching and learn things you can keep doing on your own to finally hit your health and fitness goals this year.</p>
+      <p><strong>Your best case:</strong> you find your new fitness family and change your life for good.</p>
+      <p>Either way, you win.</p>
+      <p>👉 Reply <strong>“YES”</strong> and I'll get your roadmap session on the calendar.</p>
       <p><span class="mt">{{user.first_name}}</span></p>
     </div>
   </div>
 
   <div class="msg">
     <div class="msg-head"><div class="type"><i class="sms">SMS</i>Text 2</div><div class="when">Follow-up · same day as Email 2</div></div>
-    <div class="msg-body"><p>Hi <span class="mt">{{contact.first_name}}</span>, <span class="mt">{{user.first_name}}</span> at <span class="mt">{{location.name}}</span> again! Worst case with our free 30 days: a month of great workouts and some new tricks you can take with you. Best case: you find your new fitness family 🙌 Still have a few spots. Want one?</p></div>
+    <div class="msg-body"><p>Hi <span class="mt">{{contact.first_name}}</span>, <span class="mt">{{user.first_name}}</span> from <span class="mt">{{location.name}}</span> again! Quick version of our free 30 days: you train with our coaches for a month, and if it's not for you, you never pay a penny. Worst case, a month of free coaching. Best case, you find your new fitness family 🙌 Want a spot?</p></div>
   </div>
 
   <div class="msg">
     <div class="msg-head"><div class="type"><i>Email</i>Email 3</div><div class="when">Last day · the next Friday, morning</div></div>
     <div class="msg-body">
-      <div class="subject"><span>Subject:</span>Last call: your free 30 days ⏰</div>
+      <div class="subject"><span>Subject:</span>Last call for 30 days of free training ⏰</div>
       <p>Hi <span class="mt">{{contact.first_name}}</span>,</p>
-      <p>Quick heads up: our free 30 day January spots at <span class="mt">{{location.name}}</span> close tonight (<span class="mt">{{custom_values.f30_end}}</span>).</p>
-      <p>Here's the thing about January… everybody's motivated right now. The folks still going strong in March are the ones who stopped trying to do it alone.</p>
-      <p>If you've been on the fence, this is the easiest way to give it a shot:</p>
+      <p>Quick heads up: our free 30 days of training at <span class="mt">{{location.name}}</span> closes tonight (<span class="mt">{{custom_values.f30_end}}</span>). After that, we're back to our regular memberships.</p>
+      <p>Here's the recap:</p>
       <ul>
-        <li>30 days, completely free</li>
-        <li>A coach in your corner from day one</li>
-        <li>No catch, no games</li>
+        <li>30 days of training with our coaches, completely free</li>
+        <li>A plan built around your goals from day one</li>
+        <li>No catch, no games: if it's not for you, you never pay a penny</li>
       </ul>
-      <p>Worst case, you walk away w/ a month of great training and some things you can keep doing on your own. Best case, this is the year it finally sticks.</p>
+      <p>January motivation fades fast. A coach and a plan are what keep it going in March.</p>
+      <p>Worst case, you get a month of free coaching and a plan you can keep using. Best case, this is the year it finally sticks.</p>
       <p>👉 Reply <strong>“IN”</strong> and I'll save you one of the last spots.</p>
-      <p>If not, no worries at all, I'll release your spot to the next person on the list. Just let me know!</p>
+      <p>Not this time? No worries, I'll pass your spot to the next person. Just let me know!</p>
       <p><span class="mt">{{user.first_name}}</span>, <span class="mt">{{location.name}}</span></p>
     </div>
   </div>
 
   <div class="msg">
     <div class="msg-head"><div class="type"><i class="sms">SMS</i>Text 3</div><div class="when">Last day · afternoon</div></div>
-    <div class="msg-body"><p>Hey <span class="mt">{{contact.first_name}}</span>, <span class="mt">{{user.first_name}}</span> at <span class="mt">{{location.name}}</span> here, last few hours to grab a free 30 day spot for January ⏰ Let's make this the year! Should I <strong>save one for you?</strong></p></div>
+    <div class="msg-body"><p>Hey <span class="mt">{{contact.first_name}}</span>, <span class="mt">{{user.first_name}}</span> from <span class="mt">{{location.name}}</span>. Last call: our free 30 days of training closes tonight ⏰ Want me to save you one of the last spots?</p></div>
   </div>
   </div>
 </section>
