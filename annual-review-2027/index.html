@@ -370,7 +370,7 @@ Month,Revenue,Expenses
       </div>
       <div id="ta-order-wrap" hidden><p style="margin:14px 0 0;font-weight:700">Hand off in this order</p><ol class="ta-order" id="ta-order"></ol></div>
       <p class="hint" data-o="ta-note" style="margin:10px 0 0"></p>
-      <p class="hint" style="margin:6px 0 0;color:#9aa5af">Hand-off score: out of 100. Hating it, being bad at it and more hours a week push it up. More hours to train someone pull it down, because it takes longer to pay off. Paying someone far less than your hour is worth pushes it up. Things you love and are great at show Keep, since that's time to protect. 60 or more: hand it off. 35 to 59: systemize it or get help first.</p>
+      <p class="hint" style="margin:6px 0 0;color:#9aa5af">Hand-off score: out of 100. The higher it is, the easier and more worth it it is to hand off first. Hating it, being bad at it and more hours a week push it up. More hours to train someone pull it down, because it takes longer to pay off. Paying someone far less than your hour is worth pushes it up. You decide what to hand off. The score only ranks the order.</p>
     </div>
   </div>
   <div class="wl">
@@ -663,8 +663,7 @@ function renderTa(){
 const WK=52/12;
 function payMo(r){const p=num(r.rate),h=num(r.hours);if(!ok(p))return NaN;if(r.per==='mo')return p;return ok(h)?h*p*WK:NaN}
 function payHr(r){const p=num(r.rate),h=num(r.hours);if(!ok(p))return NaN;if(r.per!=='mo')return p;return ok(h)&&h>0?p/(h*WK):NaN}
-function taScore(r){const h=num(r.hours);if(!ok(h)||h<=0||(!r.love&&!r.skill))return NaN;
-  if(r.love==='love'&&r.skill==='great')return 0;
+function taScore(r){const h=num(r.hours);if(!ok(h)||h<=0)return NaN;
   const t=num(r.train),pay=payHr(r),my=num(state.timeAudit.myRate);
   const feel=r.love==='hate'?30:r.love==='love'?0:15, skill=r.skill==='suck'?15:r.skill==='great'?0:8;
   const hrs=25*Math.min(h,15)/15;
@@ -755,8 +754,8 @@ function recompute(){
    if(ok(t.train)&&t.free>0)notes.push(`Training takes about ${Math.round(t.train*10)/10} hours once and gives back ${Math.round(t.free*10)/10} hours a week, so it pays for itself in about ${Math.max(1,Math.ceil(t.train/t.free))} week${Math.ceil(t.train/t.free)>1?'s':''}.`);
    put('ta-note',notes.join(' '));
    const sc=state.timeAudit.rows.map((r,i)=>({i,r,v:taScore(r)}));
-   sc.forEach(({i,v})=>{const el=document.querySelector(`[data-o="tasc-${i}"]`);if(el){el.textContent=ok(v)?(v===0&&i!=null&&state.timeAudit.rows[i].love==='love'&&state.timeAudit.rows[i].skill==='great'?'Keep':v):'—';el.classList.toggle('hi',ok(v)&&v>=60);el.classList.toggle('mid',ok(v)&&v>=35&&v<60)}});
-   const top=sc.filter(x=>ok(x.v)&&x.v>=35&&clean(x.r.task)).sort((a,b)=>b.v-a.v).slice(0,5);
+   sc.forEach(({i,v})=>{const el=document.querySelector(`[data-o="tasc-${i}"]`);if(el){el.textContent=ok(v)?v:'—';el.classList.toggle('hi',ok(v)&&v>=60);el.classList.toggle('mid',ok(v)&&v>=35&&v<60)}});
+   const top=sc.filter(x=>ok(x.v)&&clean(x.r.task)).sort((a,b)=>b.v-a.v).slice(0,10);
    $('ta-order-wrap').hidden=!top.length;$('ta-order').innerHTML=top.map(x=>`<li>${esc(clean(x.r.task))}: <b>${x.v}</b>, ${num(x.r.hours)} hrs a week${ok(payMo(x.r))?`, ${x.r.per==='mo'?'':'about '}${money(payMo(x.r))} a month to pay someone`:''}${ok(num(x.r.train))&&num(x.r.hours)>0?`, training pays back in ${(w=>w<1?'under a week':Math.round(w)+' week'+(Math.round(w)===1?'':'s'))(num(x.r.train)/num(x.r.hours))}`:''}</li>`).join('');}
   o.m.forEach((x,i)=>{const n=x.r26-x.e26,b=x.r25-x.e25;
     put('net'+i,money(n),tone(n));put('netp'+i,pct(n/x.r26),tone(n));put('netb'+i,money(b),tone(b));put('netpb'+i,pct(b/x.r25),tone(b));
