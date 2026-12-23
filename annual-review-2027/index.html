@@ -126,7 +126,8 @@ button.x:hover{color:var(--bad);background:transparent}
 .ll textarea{min-height:72px}
 .ll-arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yellow);color:var(--blk);justify-self:center}
 .ll-m{display:none}
-.ta-head,.ta{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,.85fr) minmax(0,.75fr) 44px;gap:8px;align-items:center}
+.ta-head,.ta{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,.85fr) minmax(0,.75fr) 44px;gap:8px;align-items:center}
+.ta .pay{display:flex;gap:4px;min-width:0}.ta .pay input{flex:1 1 0;min-width:0}.ta .pay select{flex:0 0 auto;width:auto;padding-left:6px;padding-right:22px}
 .ta .sc{font-weight:900;font-size:18px;text-align:center;border-radius:10px;padding:8px 4px;background:var(--card)}
 .ta .sc.hi{background:var(--blue);color:var(--blk)}.ta .sc.mid{background:var(--yellow);color:var(--blk)}
 .ta-order{margin:14px 0 0;padding-left:20px}.ta-order li{margin-bottom:4px}
@@ -344,8 +345,8 @@ Month,Revenue,Expenses
   </div>
   <div class="block" id="timeaudit">
     <h3>2. Where your weeks go: mini time audit</h3>
-    <p class="hint" style="margin:0 0 12px">List what fills a normal week for you: coaching, sales calls, the front desk, cleaning, social posts, payroll, all of it. Put the hours each one takes, whether you love it or hate it, whether you're great at it or suck at it. Add what it would cost to pay someone to do it and how long it would take to train them, and you'll see what handing it off really costs and gives back.</p>
-    <div class="ta-head" aria-hidden="true"><span>What you do</span><span>Hours a week</span><span>Love it?</span><span>Good at it?</span><span>Pay someone $/hr</span><span>Hours to train them</span><span>Hand-off score</span><span></span></div>
+    <p class="hint" style="margin:0 0 12px">List what fills a normal week for you: coaching, sales calls, the front desk, cleaning, social posts, payroll, all of it. Put the hours each one takes, whether you love it or hate it, whether you're great at it or suck at it. Add what it would cost to pay someone to do it, by the hour or as a flat monthly fee (like $299 a month for a bookkeeper), and how long it would take to train them, and you'll see what handing it off really costs and gives back.</p>
+    <div class="ta-head" aria-hidden="true"><span>What you do</span><span>Hours a week</span><span>Love it?</span><span>Good at it?</span><span>Pay someone</span><span>Hours to train them</span><span>Hand-off score</span><span></span></div>
     <div id="talist"></div>
     <div class="acts" style="margin-top:6px"><button class="add" style="margin:0" data-act="addta">Add another</button>
       <label for="ta-rate" style="margin:0 0 0 auto;display:flex;align-items:center;gap:8px;font-weight:600">What's an hour of your time worth? <small>$</small><input id="ta-rate" data-k="timeAudit.myRate" inputmode="decimal" placeholder="e.g. 150" style="width:120px"></label></div>
@@ -558,7 +559,7 @@ const ORDER=['headlines','lessons','doMore','doLess','quarters','events'];
 const HOST={headlines:'headlines',lessons:'lessons',doMore:'doMore',doLess:'doLess',quarters:'quarterlist',events:'eventlist'};
 const blankTask=()=>({who:'',what:'',when:''});
 const SUBMIT_URL='https://gymmembermachine.app.n8n.cloud/webhook/annual-review/submit';/* set on the hosted version: GMM's n8n webhook */
-const blankTa=()=>({task:'',hours:'',love:'',skill:'',rate:'',train:''});
+const blankTa=()=>({task:'',hours:'',love:'',skill:'',rate:'',per:'hr',train:''});
 const blankKr=()=>({kr:'',tasks:[blankTask(),blankTask()]});
 const blankObj=()=>({objective:'',krs:[blankKr(),blankKr(),blankKr()]});
 function defaults(){
@@ -649,12 +650,15 @@ function renderOkrs(){
 function renderAll(){$('submitbox').hidden=!SUBMIT_URL;if(SUBMIT_URL)$('footnote').textContent='Your answers save in this browser as you type, so you can stop and come back on this device. Nothing goes to GMM until you press Save & email me my link.';renderMonths();renderStatic();ORDER.forEach(renderList);renderSugg();renderTa();renderOkrs();recompute();growAll()}
 function renderTa(){
   const R=state.timeAudit.rows,sel=(i,f,opts,lab)=>`<select id="ta-${i}-${f}" data-k="timeAudit.rows.${i}.${f}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${R[i][f]===v?' selected':''}>${t}</option>`).join('')}</select>`;
-  $('talist').innerHTML=R.map((r,i)=>`<div class="ta"><input class="ta-task" id="ta-${i}-task" data-k="timeAudit.rows.${i}.task" aria-label="What you do" placeholder="${i?'':'e.g. Answering leads and booking intros'}" value="${esc(r.task)}"><input id="ta-${i}-hours" data-k="timeAudit.rows.${i}.hours" inputmode="decimal" aria-label="Hours a week" placeholder="hrs/wk" value="${esc(r.hours)}">${sel(i,'love',[['','Love it?'],['love','Love it'],['hate','Hate it']],'Love it or hate it')}${sel(i,'skill',[['','Good at it?'],['great','Great at it'],['suck','Suck at it']],'Great at it or suck at it')}<input id="ta-${i}-rate" data-k="timeAudit.rows.${i}.rate" inputmode="decimal" aria-label="Pay someone dollars an hour" placeholder="$/hr" value="${esc(r.rate)}"><input id="ta-${i}-train" data-k="timeAudit.rows.${i}.train" inputmode="decimal" aria-label="Hours to train them" placeholder="hrs" value="${esc(r.train)}"><span class="sc" data-o="tasc-${i}" title="Hand-off score out of 100">—</span><button class="x" data-act="delta" data-i="${i}" aria-label="Remove row ${i+1}">×</button></div>`).join('');
+  $('talist').innerHTML=R.map((r,i)=>`<div class="ta"><input class="ta-task" id="ta-${i}-task" data-k="timeAudit.rows.${i}.task" aria-label="What you do" placeholder="${i?'':'e.g. Answering leads and booking intros'}" value="${esc(r.task)}"><input id="ta-${i}-hours" data-k="timeAudit.rows.${i}.hours" inputmode="decimal" aria-label="Hours a week" placeholder="hrs/wk" value="${esc(r.hours)}">${sel(i,'love',[['','Love it?'],['love','Love it'],['hate','Hate it']],'Love it or hate it')}${sel(i,'skill',[['','Good at it?'],['great','Great at it'],['suck','Suck at it']],'Great at it or suck at it')}<div class="pay"><input id="ta-${i}-rate" data-k="timeAudit.rows.${i}.rate" inputmode="decimal" aria-label="Pay someone, in dollars" placeholder="$" value="${esc(r.rate)}"><select id="ta-${i}-per" data-k="timeAudit.rows.${i}.per" aria-label="Paid per hour or per month"><option value="hr"${r.per!=='mo'?' selected':''}>an hour</option><option value="mo"${r.per==='mo'?' selected':''}>a month</option></select></div><input id="ta-${i}-train" data-k="timeAudit.rows.${i}.train" inputmode="decimal" aria-label="Hours to train them" placeholder="hrs" value="${esc(r.train)}"><span class="sc" data-o="tasc-${i}" title="Hand-off score out of 100">—</span><button class="x" data-act="delta" data-i="${i}" aria-label="Remove row ${i+1}">×</button></div>`).join('');
   $('ta-rate').value=state.timeAudit.myRate||'';
 }
+const WK=52/12;
+function payMo(r){const p=num(r.rate),h=num(r.hours);if(!ok(p))return NaN;if(r.per==='mo')return p;return ok(h)?h*p*WK:NaN}
+function payHr(r){const p=num(r.rate),h=num(r.hours);if(!ok(p))return NaN;if(r.per!=='mo')return p;return ok(h)&&h>0?p/(h*WK):NaN}
 function taScore(r){const h=num(r.hours);if(!ok(h)||h<=0||(!r.love&&!r.skill))return NaN;
   if(r.love==='love'&&r.skill==='great')return 0;
-  const t=num(r.train),pay=num(r.rate),my=num(state.timeAudit.myRate);
+  const t=num(r.train),pay=payHr(r),my=num(state.timeAudit.myRate);
   const feel=r.love==='hate'?30:r.love==='love'?0:15, skill=r.skill==='suck'?15:r.skill==='great'?0:8;
   const hrs=25*Math.min(h,15)/15;
   const train=ok(t)&&t>=0?20/(1+(t/h)/2):10;
@@ -665,7 +669,7 @@ function taCompute(){
   for(const r of state.timeAudit.rows){const h=num(r.hours);if(!ok(h)||h<=0)continue;total+=h;
     const k=r.love==='love'?(r.skill==='suck'?'grow':'keep'):r.love==='hate'?(r.skill==='suck'?'del':'sys'):null;
     if(k){q[k][0]+=h;if(clean(r.task))q[k][1].push(clean(r.task))}
-    if(r.love==='hate'){free+=h;const rt=num(r.rate);if(ok(rt)){cost+=h*rt*52/12;costN++;freeRated+=h}const tr=num(r.train);if(ok(tr)){train+=tr;trainN++}}}
+    if(r.love==='hate'){free+=h;const pm=payMo(r);if(ok(pm)){cost+=pm;costN++;freeRated+=h}const tr=num(r.train);if(ok(tr)){train+=tr;trainN++}}}
   const my=num(state.timeAudit.myRate);
   return{q,total,free,cost:costN?cost:NaN,train:trainN?train:NaN,value:ok(my)&&freeRated?freeRated*my*52/12:NaN,freeRated,my};
 }
@@ -746,7 +750,7 @@ function recompute(){
    const sc=state.timeAudit.rows.map((r,i)=>({i,r,v:taScore(r)}));
    sc.forEach(({i,v})=>{const el=document.querySelector(`[data-o="tasc-${i}"]`);if(el){el.textContent=ok(v)?v:'—';el.classList.toggle('hi',ok(v)&&v>=60);el.classList.toggle('mid',ok(v)&&v>=35&&v<60)}});
    const top=sc.filter(x=>ok(x.v)&&x.v>=35&&clean(x.r.task)).sort((a,b)=>b.v-a.v).slice(0,5);
-   $('ta-order-wrap').hidden=!top.length;$('ta-order').innerHTML=top.map(x=>`<li>${esc(clean(x.r.task))}: <b>${x.v}</b>, ${num(x.r.hours)} hrs a week${ok(num(x.r.rate))?`, about ${money(num(x.r.hours)*num(x.r.rate)*52/12)} a month to pay someone`:''}${ok(num(x.r.train))&&num(x.r.hours)>0?`, training pays back in ${(w=>w<1?'under a week':Math.round(w)+' week'+(Math.round(w)===1?'':'s'))(num(x.r.train)/num(x.r.hours))}`:''}</li>`).join('');}
+   $('ta-order-wrap').hidden=!top.length;$('ta-order').innerHTML=top.map(x=>`<li>${esc(clean(x.r.task))}: <b>${x.v}</b>, ${num(x.r.hours)} hrs a week${ok(payMo(x.r))?`, ${x.r.per==='mo'?'':'about '}${money(payMo(x.r))} a month to pay someone`:''}${ok(num(x.r.train))&&num(x.r.hours)>0?`, training pays back in ${(w=>w<1?'under a week':Math.round(w)+' week'+(Math.round(w)===1?'':'s'))(num(x.r.train)/num(x.r.hours))}`:''}</li>`).join('');}
   o.m.forEach((x,i)=>{const n=x.r26-x.e26,b=x.r25-x.e25;
     put('net'+i,money(n),tone(n));put('netp'+i,pct(n/x.r26),tone(n));put('netb'+i,money(b),tone(b));put('netpb'+i,pct(b/x.r25),tone(b));
     put('gr'+i,growth(x.r26,x.r25),tone(x.r26-x.r25));put('ge'+i,growth(x.e26,x.e25));put('gn'+i,growth(n,b),tone(n-b));put('gnp'+i,pts(n/x.r26,b/x.r25),tone(n/x.r26-b/x.r25))});
@@ -784,7 +788,7 @@ function summary(o){
     gym:clean(state.gym),owner:clean(state.owner),
     goal:{statement:clean(state.goal.statement),metric:clean(state.goal.metric),start:n(state.goal.start),target:n(state.goal.target),deadline:clean(state.goal.deadline)||null,why:clean(state.goal.why)},
     personalGoal:{statement:clean(state.pgoal.statement),measure:clean(state.pgoal.measure),deadline:clean(state.pgoal.deadline)||null,why:clean(state.pgoal.why)},
-    timeAudit:(()=>{const t=taCompute();return{hoursPerWeek:r(t.total),handOffHoursPerWeek:r(t.free),handOffCostPerMonth:r(t.cost),trainingHours:r(t.train),ownerHourlyValue:r(t.my),items:state.timeAudit.rows.filter(x=>clean(x.task)).map(x=>({task:clean(x.task),hoursPerWeek:n(x.hours),love:x.love||null,skill:x.skill||null,handOffScore:(v=>ok(v)?v:null)(taScore(x)),payRate:n(x.rate),trainHours:n(x.train)}))}})(),
+    timeAudit:(()=>{const t=taCompute();return{hoursPerWeek:r(t.total),handOffHoursPerWeek:r(t.free),handOffCostPerMonth:r(t.cost),trainingHours:r(t.train),ownerHourlyValue:r(t.my),items:state.timeAudit.rows.filter(x=>clean(x.task)).map(x=>({task:clean(x.task),hoursPerWeek:n(x.hours),love:x.love||null,skill:x.skill||null,handOffScore:(v=>ok(v)?v:null)(taScore(x)),payRate:n(x.rate),payPer:x.per==='mo'?'month':'hour',payPerMonth:(v=>ok(v)?Math.round(v):null)(payMo(x)),trainHours:n(x.train)}))}})(),
     numbers2026:{revenue:r(o.r26),expenses:r(o.e26),net:r(o.n26),netPct:r(o.np26),revenue2025:r(o.r25)},
     targets:{annualRevenue:r(o.T),marginPct:r(o.M),decemberMonthlyRevenue:r(o.dec),startMembers:r(o.mem),startMonthlyRevenue:r(o.rev0),newMemberValue:r(o.nv),monthlyChurn:r(o.ch),newMembersPerMonth:r(o.newpm),referralMembersPerMonth:r(o.rroUsed),adMembersPerMonth:r(o.paid),adLeadsPerMonth:r(o.leads),adSpendPerMonth:r(o.spend),monthly:o.mt.map((t,i)=>({month:i+1,revenue:r(t),members:o.planOk?r(o.plan[i].need):null}))},
     objectives:state.okrs.filter(x=>clean(x.objective)).map(x=>({objective:clean(x.objective),keyResults:x.krs.map(k=>clean(k.kr)).filter(Boolean)})),
@@ -920,7 +924,7 @@ function reportText(){
   L.push(`2027 ANNUAL REVIEW${s.gym?' | '+s.gym:''}${s.owner?' | '+s.owner:''}`);
   if(ok(o.r26))L.push(`2026: revenue ${money(o.r26)}, expenses ${money(o.e26)}, net ${money(o.n26)} (${pct(o.np26,1)})`);
   add('HEADLINES',state.headlines.map(h=>clean(h.text)).filter(Boolean).map(x=>'- '+x).join('\n'));
-  {const t=s.timeAudit;add('TIME AUDIT',t.items.length?t.items.map(x=>`- ${x.task}: ${x.hoursPerWeek??'?'} hrs/wk${x.love?', '+x.love+' it':''}${x.skill?', '+(x.skill==='great'?'great at it':'suck at it'):''}${x.handOffScore!=null?', hand-off score '+x.handOffScore:''}${x.payRate!=null?', $'+x.payRate+'/hr to hand off':''}${x.trainHours!=null?', '+x.trainHours+' hrs to train':''}`).join('\n')+`\nTotal ${t.hoursPerWeek??0} hrs/wk, could hand off ${t.handOffHoursPerWeek??0} hrs/wk${t.handOffCostPerMonth!=null?' for '+money(t.handOffCostPerMonth)+'/mo':''}`:'')}
+  {const t=s.timeAudit;add('TIME AUDIT',t.items.length?t.items.map(x=>`- ${x.task}: ${x.hoursPerWeek??'?'} hrs/wk${x.love?', '+x.love+' it':''}${x.skill?', '+(x.skill==='great'?'great at it':'suck at it'):''}${x.handOffScore!=null?', hand-off score '+x.handOffScore:''}${x.payRate!=null?', $'+x.payRate+(x.payPer==='month'?'/mo':'/hr')+' to hand off':''}${x.trainHours!=null?', '+x.trainHours+' hrs to train':''}`).join('\n')+`\nTotal ${t.hoursPerWeek??0} hrs/wk, could hand off ${t.handOffHoursPerWeek??0} hrs/wk${t.handOffCostPerMonth!=null?' for '+money(t.handOffCostPerMonth)+'/mo':''}`:'')}
   add('WINS',state.wins);
   add('LESSONS',state.lessons.filter(x=>clean(x.mistake)||clean(x.lesson)).map(x=>`- ${clean(x.mistake)} → ${clean(x.lesson)}`).join('\n'));
   add('PERFECT 2027',VISION.map(([k,q])=>clean(state.vision[k])?q+'\n'+clean(state.vision[k]):'').filter(Boolean).join('\n\n'));
