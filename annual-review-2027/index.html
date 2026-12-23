@@ -409,7 +409,7 @@ Month,Revenue,Expenses
     <div class="field"><label for="g-st">The goal in one sentence <small>e.g. Hit 250 active members by December 31</small></label><input id="g-st" data-k="goal.statement"></div>
     <div class="cols3">
       <div class="field"><label for="g-m">What you're measuring</label>
-        <select id="g-m" data-k="goal.metric"><option value="">Pick one</option><option>Active members</option><option>Monthly revenue</option><option>Annual revenue</option><option>Net profit %</option><option>Other</option></select></div>
+        <select id="g-m" data-k="goal.metric"><option value="" disabled hidden selected>Pick one</option><option>Active members</option><option>Monthly revenue</option><option>Annual revenue</option><option>Net profit %</option><option>Other</option></select></div>
       <div class="field"><label for="g-s">Where you are today</label><input id="g-s" data-k="goal.start" inputmode="decimal"></div>
       <div class="field"><label for="g-t">Where you want to be</label><input id="g-t" data-k="goal.target" inputmode="decimal"></div>
       <div class="field"><label for="g-d">By when</label><input id="g-d" data-k="goal.deadline" type="date"></div>
@@ -656,7 +656,7 @@ function renderOkrs(){
 }
 function renderAll(){$('submitbox').hidden=!SUBMIT_URL;if(SUBMIT_URL)$('footnote').textContent='Your answers save in this browser as you type, so you can stop and come back on this device. Nothing goes to GMM until you press Save & email me my link.';renderMonths();renderStatic();ORDER.forEach(renderList);renderSugg();renderTa();renderOkrs();recompute();growAll()}
 function renderTa(){
-  const R=state.timeAudit.rows,sel=(i,f,opts,lab)=>`<select id="ta-${i}-${f}" data-k="timeAudit.rows.${i}.${f}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${R[i][f]===v?' selected':''}>${t}</option>`).join('')}</select>`;
+  const R=state.timeAudit.rows,sel=(i,f,opts,lab)=>`<select id="ta-${i}-${f}" data-k="timeAudit.rows.${i}.${f}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${v===''?' disabled hidden':''}${(R[i][f]||'')===v?' selected':''}>${t}</option>`).join('')}</select>`;
   $('talist').innerHTML=R.map((r,i)=>`<div class="ta"><input class="ta-task" id="ta-${i}-task" data-k="timeAudit.rows.${i}.task" aria-label="What you do" placeholder="${i?'':'e.g. Answering leads and booking intros'}" value="${esc(r.task)}"><input id="ta-${i}-hours" data-k="timeAudit.rows.${i}.hours" inputmode="decimal" aria-label="Hours a week" placeholder="hrs/wk" value="${esc(r.hours)}">${sel(i,'love',[['','Love it?'],['love','Love it'],['hate','Hate it']],'Love it or hate it')}${sel(i,'skill',[['','Good at it?'],['great','Great at it'],['suck','Suck at it']],'Great at it or suck at it')}<div class="pay"><input id="ta-${i}-rate" data-k="timeAudit.rows.${i}.rate" inputmode="decimal" aria-label="Pay someone, in dollars" placeholder="$" value="${esc(r.rate)}"><select id="ta-${i}-per" data-k="timeAudit.rows.${i}.per" aria-label="Paid per hour or per month"><option value="hr"${r.per!=='mo'?' selected':''}>an hour</option><option value="mo"${r.per==='mo'?' selected':''}>a month</option></select></div><input id="ta-${i}-train" data-k="timeAudit.rows.${i}.train" inputmode="decimal" aria-label="Hours to train them" placeholder="hrs" value="${esc(r.train)}"><span class="sc" data-o="tasc-${i}" title="Hand-off score out of 100">—</span><button class="x" data-act="delta" data-i="${i}" aria-label="Remove row ${i+1}">×</button></div>`).join('');
   $('ta-rate').value=state.timeAudit.myRate||'';
 }
