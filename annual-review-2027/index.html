@@ -527,9 +527,13 @@ Month,Revenue,Expenses
   </div>
   <label for="notes">Summary and notes</label>
   <textarea id="notes" data-k="notes" rows="6"></textarea>
+  <div class="block" id="livebox" hidden style="margin-top:22px">
+    <h3>Save my review &amp; email me my link</h3>
+    <p class="hint">Emailing your review works on the live page: <a href="https://gymmembermachine.github.io/gmm-playbooks/annual-review-2027/" target="_blank" rel="noopener">gymmembermachine.github.io/gmm-playbooks/annual-review-2027</a></p>
+  </div>
   <div class="block" id="submitbox" hidden style="margin-top:22px">
     <h3>Save my review &amp; email me my link</h3>
-    <p class="hint">We'll save your whole review and email you a private link to it. Open it on any device and everything you filled in is right there, so you can keep working on it or pull it up every week. If you're a GMM client, your coach gets a copy too for your next call. Changed something? Hit the button again.</p>
+    <p class="hint">We'll save your whole review and email you a private link to it. Open it on any device and everything you filled in is right there, so you can keep working on it or pull it up every week. Changed something? Hit the button again.</p>
     <div class="sub-row">
       <div><label for="sb-name">Your name</label><input id="sb-name" data-k="contact.name" autocomplete="name"></div>
       <div><label for="sb-email">Email to send it to</label><input id="sb-email" data-k="contact.email" type="email" autocomplete="email" inputmode="email"></div>
@@ -648,7 +652,7 @@ function renderOkrs(){
     <button class="add" data-act="addkr" data-oi="${oi}" style="margin-top:12px">Add a key result</button>
   </div>`).join('');
 }
-function renderAll(){$('submitbox').hidden=!SUBMIT_URL;if(SUBMIT_URL)$('footnote').textContent='Your answers save in this browser as you type, so you can stop and come back on this device. Nothing goes to GMM until you press Save & email me my link.';renderMonths();renderStatic();ORDER.forEach(renderList);renderSugg();renderTa();renderOkrs();recompute();growAll()}
+function renderAll(){$('submitbox').hidden=!SUBMIT_URL;$('livebox').hidden=!!SUBMIT_URL;if(SUBMIT_URL)$('footnote').textContent='Your answers save in this browser as you type, so you can stop and come back on this device. Nothing goes to GMM until you press Save & email me my link.';renderMonths();renderStatic();ORDER.forEach(renderList);renderSugg();renderTa();renderOkrs();recompute();growAll()}
 function renderTa(){
   const R=state.timeAudit.rows,sel=(i,f,opts,lab)=>`<select id="ta-${i}-${f}" data-k="timeAudit.rows.${i}.${f}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${v===''?' disabled hidden':''}${(R[i][f]||'')===v?' selected':''}>${t}</option>`).join('')}</select>`;
   $('talist').innerHTML=R.map((r,i)=>`<div class="ta"><input class="ta-task" id="ta-${i}-task" data-k="timeAudit.rows.${i}.task" aria-label="What you do" placeholder="${i?'':'e.g. Answering leads and booking intros'}" value="${esc(r.task)}"><input id="ta-${i}-hours" data-k="timeAudit.rows.${i}.hours" inputmode="decimal" aria-label="Hours a week" placeholder="hrs/wk" value="${esc(r.hours)}">${sel(i,'love',[['','Love it?'],['love','Love it'],['hate','Hate it']],'Love it or hate it')}${sel(i,'skill',[['','Good at it?'],['great','Great at it'],['suck','Suck at it']],'Great at it or suck at it')}<div class="pay"><input id="ta-${i}-rate" data-k="timeAudit.rows.${i}.rate" inputmode="decimal" aria-label="Pay someone, in dollars" placeholder="$" value="${esc(r.rate)}"><select id="ta-${i}-per" data-k="timeAudit.rows.${i}.per" aria-label="Paid per hour or per month"><option value="hr"${r.per!=='mo'?' selected':''}>an hour</option><option value="mo"${r.per==='mo'?' selected':''}>a month</option></select></div><input id="ta-${i}-train" data-k="timeAudit.rows.${i}.train" inputmode="decimal" aria-label="Hours to train them" placeholder="hrs" value="${esc(r.train)}"><span class="sc" data-o="tasc-${i}" title="Hand-off score out of 100">—</span><button class="x" data-act="delta" data-i="${i}" aria-label="Remove row ${i+1}">×</button></div>`).join('');
