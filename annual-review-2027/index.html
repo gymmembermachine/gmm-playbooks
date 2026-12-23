@@ -521,19 +521,18 @@ Month,Revenue,Expenses
   <label for="notes">Summary and notes</label>
   <textarea id="notes" data-k="notes" rows="6"></textarea>
   <div class="acts">
-    <button class="main" data-act="pdf">Download my review as a PDF</button>
-    <button class="add" data-act="copy" style="margin:0">Copy it as text</button>
+    <button class="main" data-act="copy">Copy my review as text</button>
     <span id="copymsg" style="color:var(--nightsub);font-size:14px"></span>
   </div>
   <textarea id="copyout" readonly aria-label="Your review as text"></textarea>
   <div class="block" id="submitbox" hidden style="margin-top:22px">
-    <h3>Save &amp; email my PDF</h3>
-    <p class="hint">Get your whole review as a PDF and a copy in your inbox. If you're a GMM client, your coach gets a copy too, so your 2027 plan is in front of both of you on your next call. Changed something? Send it again.</p>
+    <h3>Save my review &amp; email me my link</h3>
+    <p class="hint">We'll save your whole review and email you a private link to it. Open it on any device and everything you filled in is right there, so you can keep working on it or pull it up every week. If you're a GMM client, your coach gets a copy too for your next call. Changed something? Hit the button again.</p>
     <div class="sub-row">
       <div><label for="sb-name">Your name</label><input id="sb-name" data-k="contact.name" autocomplete="name"></div>
       <div><label for="sb-email">Email to send it to</label><input id="sb-email" data-k="contact.email" type="email" autocomplete="email" inputmode="email"></div>
     </div>
-    <div class="acts"><button class="main" data-act="submit">Save my PDF &amp; email it to me</button><span id="submitmsg" style="font-size:14px"></span></div>
+    <div class="acts"><button class="main" data-act="submit">Save &amp; email me my link</button><span id="submitmsg" style="font-size:14px"></span></div>
   </div>
 </div></section>
 
@@ -567,7 +566,7 @@ function defaults(){
     months:MONTHS.map(()=>({r26:'',e26:'',r25:'',e25:'',note:''})),
     wins:'',vision:{},storm:{},goal:{statement:'',metric:'',start:'',target:'',deadline:'2027-12-31',why:''},
     calc:{},okrs:[blankObj()],prompts:{},notes:'',suggested:[],
-    timeAudit:{myRate:'',rows:[blankTa(),blankTa(),blankTa()]},pgoal:{statement:'',measure:'',deadline:'2027-12-31',why:''}, contact:{name:'',email:''}};
+    timeAudit:{myRate:'',rows:[blankTa(),blankTa(),blankTa()]},pgoal:{statement:'',measure:'',deadline:'2027-12-31',why:''}, contact:{name:'',email:''}, token:'', lastSent:''};
   for(const k of ORDER)s[k]=[{...LISTS[k].blank}];
   s.lessons.push({...LISTS.lessons.blank});
   return s;
@@ -647,7 +646,7 @@ function renderOkrs(){
     <button class="add" data-act="addkr" data-oi="${oi}" style="margin-top:12px">Add a key result</button>
   </div>`).join('');
 }
-function renderAll(){$('submitbox').hidden=!SUBMIT_URL;if(SUBMIT_URL)$('footnote').textContent='Your answers save in this browser as you type, so you can stop and come back on this device. Nothing goes to GMM until you press Save my PDF & email it to me.';renderMonths();renderStatic();ORDER.forEach(renderList);renderSugg();renderTa();renderOkrs();recompute();growAll()}
+function renderAll(){$('submitbox').hidden=!SUBMIT_URL;if(SUBMIT_URL)$('footnote').textContent='Your answers save in this browser as you type, so you can stop and come back on this device. Nothing goes to GMM until you press Save & email me my link.';renderMonths();renderStatic();ORDER.forEach(renderList);renderSugg();renderTa();renderOkrs();recompute();growAll()}
 function renderTa(){
   const R=state.timeAudit.rows,sel=(i,f,opts,lab)=>`<select id="ta-${i}-${f}" data-k="timeAudit.rows.${i}.${f}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${R[i][f]===v?' selected':''}>${t}</option>`).join('')}</select>`;
   $('talist').innerHTML=R.map((r,i)=>`<div class="ta"><input class="ta-task" id="ta-${i}-task" data-k="timeAudit.rows.${i}.task" aria-label="What you do" placeholder="${i?'':'e.g. Answering leads and booking intros'}" value="${esc(r.task)}"><input id="ta-${i}-hours" data-k="timeAudit.rows.${i}.hours" inputmode="decimal" aria-label="Hours a week" placeholder="hrs/wk" value="${esc(r.hours)}">${sel(i,'love',[['','Love it?'],['love','Love it'],['hate','Hate it']],'Love it or hate it')}${sel(i,'skill',[['','Good at it?'],['great','Great at it'],['suck','Suck at it']],'Great at it or suck at it')}<input id="ta-${i}-rate" data-k="timeAudit.rows.${i}.rate" inputmode="decimal" aria-label="Pay someone dollars an hour" placeholder="$/hr" value="${esc(r.rate)}"><input id="ta-${i}-train" data-k="timeAudit.rows.${i}.train" inputmode="decimal" aria-label="Hours to train them" placeholder="hrs" value="${esc(r.train)}"><span class="sc" data-o="tasc-${i}" title="Hand-off score out of 100">—</span><button class="x" data-act="delta" data-i="${i}" aria-label="Remove row ${i+1}">×</button></div>`).join('');
@@ -827,7 +826,7 @@ addEventListener('focusout',()=>setTimeout(()=>{if(pendingRemote&&!focusedField(
 function useDraft(){if(dirty)return;let d=null;try{d=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}if(d){state=merge(defaults(),d);renderAll()}}
 async function connect(){
   db=await window.claude?.use?.('db');
-  if(!db){useDraft();status('Saved in this browser only',true);return}
+  if(!db){useDraft();status('Saved in this browser only',true);loadMagic();return}
   try{ref=db.doc('reviews/2027')}catch(e){db=null;status('Saved in this browser only',true);return}
   const t=setTimeout(()=>{if(!loaded)status('Can\u2019t reach your saved review yet. Typing is kept in this browser.',true)},10000);
   ref.onSnapshot(snap=>{
@@ -885,7 +884,6 @@ document.addEventListener('click',async e=>{
   else if(a==='fillq'){fillQuarters();return}
   else if(a==='copy'){copyText();return}
   else if(a==='submit'){submitReport();return}
-  else if(a==='pdf'){downloadPdf(e.target.closest('button'));return}
   else if(a==='addta'){state.timeAudit.rows.push(blankTa());renderTa();$('ta-'+(state.timeAudit.rows.length-1)+'-task').focus();recompute()}
   else if(a==='delta'){state.timeAudit.rows.splice(+b.dataset.i,1);if(!state.timeAudit.rows.length)state.timeAudit.rows.push(blankTa());renderTa();recompute()}
   else if(a==='copyprompt'){const t=$('aiprompt-text').textContent,n=$('aiprompt-note');
@@ -945,64 +943,33 @@ function copyText(){
     ??(out.style.display='block',$('copymsg').textContent='Select the text below and copy it.');
 }
 
-/* ---------- PDF ---------- */
-let jspdfP=null;
-function loadPdfLib(){if(window.jspdf)return Promise.resolve(window.jspdf);
-  return jspdfP||(jspdfP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='jspdf.umd.min.js';sc.onload=()=>window.jspdf?res(window.jspdf):rej(new Error('no jspdf'));sc.onerror=()=>{jspdfP=null;rej(new Error('load'))};document.head.appendChild(sc)}))}
-const pdfSafe=t=>String(t??'').replace(/[\u2018\u2019\u02bc]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2192/g,'->').replace(/\u2026/g,'...').replace(/\u00a0/g,' ').replace(/[^\x09\x0a\x0d\x20-\x7e\u00a1-\u00ff]/g,'');
-async function buildPdf(){
-  const {jsPDF}=await loadPdfLib(),doc=new jsPDF({unit:'pt',format:'letter'});
-  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=54,TW=W-2*M;
-  const s=summary(compute()),txt=reportText();
-  let y=0;
-  const head=()=>{doc.setFillColor(17,17,17);doc.rect(0,0,W,64,'F');doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(255,222,0);doc.text('GYM MEMBER MACHINE',M,40);
-    doc.setFontSize(10);doc.setTextColor(255,255,255);doc.text('2027 ANNUAL REVIEW',W-M,40,{align:'right'});y=96};
-  const need=h=>{if(y+h>H-54){doc.addPage();head()}};
-  head();
-  doc.setFont('helvetica','bold');doc.setFontSize(22);doc.setTextColor(17,17,17);
-  doc.splitTextToSize(pdfSafe(s.gym||'My 2027 annual review'),TW).forEach(l=>{need(28);doc.text(l,M,y);y+=28});
-  if(s.owner){doc.setFont('helvetica','normal');doc.setFontSize(12);doc.setTextColor(90,90,90);need(18);doc.text(pdfSafe(s.owner),M,y);y+=18}
-  doc.setDrawColor(56,182,255);doc.setLineWidth(3);doc.line(M,y,W-M,y);y+=24;
-  const blocks=txt.split(/\n{2,}/).slice(1);
-  for(const b of blocks){
-    const lines=b.split('\n'),h0=lines[0],isH=/^[A-Z0-9#&' \-|.,:]+$/.test(h0)&&h0.length<90&&/[A-Z]/.test(h0);
-    if(isH){need(40);y+=6;doc.setFillColor(255,222,0);doc.rect(M,y-11,5,15,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(17,17,17);doc.text(pdfSafe(h0),M+12,y);y+=20}
-    doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(34,34,34);
-    for(const ln of (isH?lines.slice(1):lines)){
-      const ind=(ln.match(/^\s*/)[0].length)*4;
-      const parts=doc.splitTextToSize(pdfSafe(ln.trim())||' ',TW-ind);
-      for(const pt of parts){need(15);doc.text(pt,M+ind,y);y+=14.5}
-    }
-    y+=8;
-  }
-  const n=doc.getNumberOfPages();
-  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(140,140,140);doc.text(`Page ${i} of ${n}`,W-M,H-28,{align:'right'});doc.text('gymmembermachine.com',M,H-28)}
-  const fname='2027-annual-review'+(s.gym?'-'+s.gym.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40):'')+'.pdf';
-  return {doc,fname};
-}
-async function downloadPdf(btn,msgEl){
-  const m=msgEl||$('copymsg');if(btn)btn.disabled=true;m.style.color='';m.textContent='Making your PDF…';
-  try{const {doc,fname}=await buildPdf();doc.save(fname);m.textContent='Your PDF downloaded.';return {doc,fname}}
-  catch(e){m.style.color='var(--red,#ff6b6b)';m.textContent="The PDF didn't build here. Use Copy it as text instead.";return null}
-  finally{if(btn)btn.disabled=false}
-}
-
 /* ---------- save & email ---------- */
+const LOAD_URL=SUBMIT_URL?SUBMIT_URL.replace(/\/submit$/,'/load'):'';
 async function submitReport(){
   const m=$('submitmsg'),c=state.contact||{},em=clean(c.email);
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.style.color='var(--red,#ff6b6b)';m.textContent='Add the email you want it sent to.';$('sb-email').focus();return}
-  const b=document.querySelector('[data-act="submit"]');b.disabled=true;m.style.color='';m.textContent='Making your PDF…';
-  let pdf=null,fname=null;
-  try{const r=await buildPdf();fname=r.fname;pdf=r.doc.output('datauristring').split(',')[1];r.doc.save(fname)}catch(e){pdf=null}
-  const o=compute(),q=new URLSearchParams(location.search);
-  const body={form:'gmm-annual-review-2027',submittedAt:new Date().toISOString(),contactId:q.get('cid')||null,name:clean(c.name),email:em,
-    gym:summary(o).gym||null,summary:summary(o),text:reportText(),state,pdfBase64:pdf,pdfName:fname};
-  m.textContent='Sending…';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.style.color='var(--red,#ff6b6b)';m.textContent='Add the email you want your link sent to.';$('sb-email').focus();return}
+  const b=document.querySelector('[data-act="submit"]');b.disabled=true;m.style.color='';m.textContent='Saving…';
+  const o=compute();
+  const body={form:'gmm-annual-review-2027',submittedAt:new Date().toISOString(),token:state.token||null,name:clean(c.name),email:em,
+    gym:summary(o).gym||null,summary:summary(o),text:reportText(),state};
   try{const r=await fetch(SUBMIT_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(body)})});
     if(!r.ok)throw new Error(r.status);
-    state.lastSent=body.submittedAt;schedule();m.style.color='var(--yellow)';m.textContent=`Saved.${pdf?' Your PDF downloaded, and':''} it's on its way to ${em}.`}
-  catch(e){m.style.color='var(--red,#ff6b6b)';m.textContent="That didn't go through. Check your connection and try again, or download the PDF above."}
+    let j={};try{j=await r.json()}catch(e){}
+    if(j.token&&/^[a-z0-9]{20,64}$/.test(j.token)){state.token=j.token;try{history.replaceState(null,'',location.pathname+'?r='+j.token)}catch(e){}}
+    state.lastSent=body.submittedAt;schedule();m.style.color='var(--yellow)';m.textContent=`Saved. Your link is on its way to ${em}. This page's address is your link too, so you can bookmark it.`}
+  catch(e){m.style.color='var(--red,#ff6b6b)';m.textContent="That didn't save. Check your connection and try again. Your answers are still here in this browser."}
   finally{b.disabled=false}
+}
+async function loadMagic(){
+  if(!LOAD_URL)return;
+  const r=new URLSearchParams(location.search).get('r');
+  if(!r||!/^[a-z0-9]{20,64}$/.test(r))return;
+  if(state.token===r){status('Saved in this browser. Your link opens it on any device.');return}
+  status('Opening your saved review…');
+  try{const res=await fetch(LOAD_URL+'?r='+encodeURIComponent(r));const j=await res.json().catch(()=>({}));
+    if(!res.ok||!j.ok||!j.state){status('That link didn\u2019t match a saved review. You can still fill it out here.',true);return}
+    state=merge(defaults(),j.state);state.token=r;renderAll();local();status('Your saved review is loaded. Hit Save & email me my link again after changes.')}
+  catch(e){status('Couldn\u2019t open your saved review just now. Try the link again in a minute.',true)}
 }
 
 /* ---------- import a P&L ---------- */
