@@ -168,7 +168,12 @@ tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
 .mt{min-width:1180px}
 .mt tr.grp th{text-align:center;border-bottom:2px solid #FFDE00}
 .mt td.g{font-weight:700}
-.plan{min-width:840px}
+.plan{min-width:1080px}
+.plan .ex{background:light-dark(#fdecea,#3a1d1b);color:var(--bad)}.plan .pf{background:light-dark(#e6f6ec,#14301f);color:var(--good);font-weight:700}.plan .rv{font-weight:800}
+.plan tfoot td{font-weight:800;border-top:2px solid var(--line)}
+.bars .t{display:flex}.bars .t i.e{background:#ff8b7d}.bars .t i.p{background:#5fd38d}
+.bars .key{display:flex;gap:14px;font-size:12px;color:#c4ccd3;margin-bottom:8px}.bars .key b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.okp{color:var(--good)!important}.okx{color:var(--bad)!important}
 td.flash input{background:var(--tint)}
 
 /* calculator */
@@ -450,8 +455,9 @@ Month,Revenue,Expenses
         <dt>Ad leads needed a month</dt><dd data-o="leads">—</dd>
         <dt>Ad spend a month</dt><dd class="hi" data-o="spend2">—</dd>
         <div class="sep"></div>
-        <dt>Profit target for the year</dt><dd data-o="profit">—</dd>
-        <dt>Expense budget for the year</dt><dd data-o="expb">—</dd>
+        <dt>Expense budget for the year</dt><dd class="okx" data-o="expb">—</dd>
+        <dt>Profit target for the year</dt><dd class="okp" data-o="profit">—</dd>
+        <dt>Revenue for the year</dt><dd class="hi" data-o="revT">—</dd>
       </dl>
       <div class="bars" id="mbars" aria-label="2027 monthly revenue targets"></div>
     </div>
@@ -459,8 +465,9 @@ Month,Revenue,Expenses
   <h3 style="margin-top:32px">Month by month</h3>
   <div class="scroll">
     <table class="plan">
-      <thead><tr><th>Month</th><th>Revenue target</th><th>vs 2026</th><th>Members needed</th><th>Expected to cancel</th><th>New members</th><th>From referrals &amp; organic</th><th>Ad leads</th><th>Ad spend</th></tr></thead>
+      <thead><tr><th>Month</th><th>Revenue target</th><th>vs 2026</th><th>Members needed</th><th>Expected to cancel</th><th>New members</th><th>From referrals &amp; organic</th><th>Ad leads</th><th>Ad spend</th><th class="ex">Expenses</th><th class="pf">Profit</th><th class="rv">Revenue</th></tr></thead>
       <tbody id="plan"></tbody>
+      <tfoot id="planfoot"></tfoot>
     </table>
   </div>
   <p class="hint">Members needed each month = members today plus the extra revenue you need that month divided by what a new member pays you. Ad numbers use your lead-to-member rate and cost per lead.</p>
@@ -765,10 +772,11 @@ function recompute(){
   const cw=$('calcwarn');cw.hidden=!o.warn;cw.textContent=o.warn;$('calchow').textContent=o.notes.join(' ');
   put('T',money(o.T));put('dec',money(o.dec));put('dec2',money(o.dec));put('gap',money(o.gap));put('growth',signed(o.growth));
   put('newpm',cnt(o.newpm));put('newpm2',cnt(o.newpm));put('rro',ok(o.rroUsed)?o.rroUsed.toFixed(1):'—');put('paid',ok(o.paid)?o.paid.toFixed(1):'—');
-  put('leads',cnt(o.leads));put('spend',money(o.spend));put('spend2',money(o.spend));put('profit',money(o.profit));put('expb',money(o.expb));
+  put('leads',cnt(o.leads));put('spend',money(o.spend));put('spend2',money(o.spend));put('profit',money(o.profit));put('expb',money(o.expb));put('revT',money(o.T));
   const mx=Math.max(...o.mt.filter(ok),0);
-  $('mbars').innerHTML=mx?MONTHS.map((n,i)=>`<div class="b"><span>${n}</span><span class="t"><i style="width:${(o.mt[i]/mx*100).toFixed(1)}%"></i></span><span class="v">${money(o.mt[i])}</span></div>`).join(''):'';
-  $('plan').innerHTML=MONTHS.map((n,i)=>{const p=o.plan[i];return `<tr><td>${n}</td><td class="num">${money(p.target)}</td><td class="num">${ok(o.m[i].r26)?signed(p.target/o.m[i].r26-1):'—'}</td><td class="num">${o.planOk?cnt(p.need):'—'}</td><td class="num">${o.planOk&&ok(p.churned)?p.churned.toFixed(1):'—'}</td><td class="num">${o.planOk?cnt(p.add):'—'}</td><td class="num">${o.planOk?p.fr.toFixed(1):'—'}</td><td class="num">${o.planOk&&ok(p.leads)?cnt(p.leads):'—'}</td><td class="num">${o.planOk?money(p.spend):'—'}</td></tr>`}).join('');
+  $('mbars').innerHTML=mx?(ok(o.M)?'<div class="key"><span><b style="background:#ff8b7d"></b>Expenses</span><span><b style="background:#5fd38d"></b>Profit</span><span>Bar = revenue</span></div>':'')+MONTHS.map((n,i)=>{const w=o.mt[i]/mx*100;const bar=ok(o.M)?`<i class="e" style="width:${(w*(1-o.M)).toFixed(1)}%"></i><i class="p" style="width:${(w*o.M).toFixed(1)}%"></i>`:`<i style="width:${w.toFixed(1)}%"></i>`;return `<div class="b"><span>${n}</span><span class="t">${bar}</span><span class="v">${money(o.mt[i])}</span></div>`}).join(''):'';
+  $('plan').innerHTML=MONTHS.map((n,i)=>{const p=o.plan[i];return `<tr><td>${n}</td><td class="num">${money(p.target)}</td><td class="num">${ok(o.m[i].r26)?signed(p.target/o.m[i].r26-1):'—'}</td><td class="num">${o.planOk?cnt(p.need):'—'}</td><td class="num">${o.planOk&&ok(p.churned)?p.churned.toFixed(1):'—'}</td><td class="num">${o.planOk?cnt(p.add):'—'}</td><td class="num">${o.planOk?p.fr.toFixed(1):'—'}</td><td class="num">${o.planOk&&ok(p.leads)?cnt(p.leads):'—'}</td><td class="num">${o.planOk?money(p.spend):'—'}</td><td class="num ex">${ok(o.M)&&ok(p.target)?money(p.target*(1-o.M)):'—'}</td><td class="num pf">${ok(o.M)&&ok(p.target)?money(p.target*o.M):'—'}</td><td class="num rv">${money(p.target)}</td></tr>`}).join('');
+  {const tot=o.mt.reduce((a,x)=>a+(ok(x)?x:0),0),has=o.mt.some(ok);$('planfoot').innerHTML=has?`<tr><td>Year</td><td class="num">${money(tot)}</td><td colspan="7"></td><td class="num ex">${ok(o.M)?money(tot*(1-o.M)):'—'}</td><td class="num pf">${ok(o.M)?money(tot*o.M):'—'}</td><td class="num rv">${money(tot)}</td></tr>`:''}
   const g=state.goal,gl=$('goalline');
   if(g.statement){gl.textContent=g.statement;gl.classList.remove('empty')}else{gl.textContent='Your #1 goal shows up here once you set it in step 4.';gl.classList.add('empty')}
   $('g-s').placeholder=g.metric==='Monthly revenue'&&ok(o.rev0)?String(Math.round(o.rev0)):g.metric==='Active members'&&ok(o.mem)?String(o.mem):'';
