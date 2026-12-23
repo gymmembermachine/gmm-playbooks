@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Annual Review</title>
+<meta name="claude:search" content="A fillable annual review workbook for a gym owner. You enter last year's monthly revenue and expenses, look back on wins and lessons, set a number-one goal for 2027, and a live calculator works the revenue target back to members, leads and ad spend per month. It also holds OKRs, do-more and do-less lists, quarterly targets and events, and saves as you type. Similar to a year-end planning workbook or goal-setting worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0f12);--card:light-dark(#f5f8fb,#141b21);--ink:light-dark(#0b0f12,#f2f5f7);--ink2:light-dark(#3b4650,#c4ccd3);--ink3:light-dark(#66717b,#8f9aa4);
+--line:light-dark(#dfe6ec,#26313a);--edge:light-dark(#aebccb,#4a5b69);--blue:#38b6ff;--bluet:light-dark(#0072b8,#38b6ff);--yellow:#ffde00;--blk:#0b0f12;--field:light-dark(#ffffff,#0f151a);--good:light-dark(#1d7a45,#5fd38d);--bad:light-dark(#c0332b,#ff8b7d);--tint:light-dark(#e6f5ff,#10273a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Poppins,system-ui,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6.4vw,56px)}
+h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:18px;font-weight:700;margin:0 0 8px}
+p{margin:0 0 12px}
+a{color:var(--bluet)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+pre,.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* hero */
+.hero{background:var(--blk);color:#fff;padding:28px 0 52px;position:relative;overflow:hidden}
+.hero .logo{display:block;width:clamp(150px,22vw,210px);height:auto;margin-bottom:34px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start;position:relative;z-index:1}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1 .y{color:var(--blue)}
+.hero p.lead{color:#d5dce2;font-size:17px;max-width:60ch;margin-top:16px;font-weight:500}
+.gears{position:absolute;left:-40px;bottom:-60px;width:260px;height:200px;z-index:0;pointer-events:none}
+@media(max-width:860px){.gears{display:none}}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:24px}
+.hero label{color:#fff;font-size:15px;font-weight:700}
+.hero input{background:#fff;border:2px solid var(--blue);color:#0b0f12;font-weight:500}
+.hero input::placeholder{color:#66717b}
+.hero input:focus{border-color:var(--yellow)}
+.panel{background:#141b21;border:2px solid var(--blue);border-radius:14px;padding:22px}
+.panel .goalline{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:16px;color:#fff}
+.panel .goalline.empty{color:#9aa5af;font-weight:500}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.big div{border-top:1px solid #2b3640;padding-top:10px}
+.big b{display:block;font-weight:900;font-size:clamp(24px,3.4vw,32px);color:var(--yellow);line-height:1.1}
+.big span{font-size:13px;color:#c4ccd3}
+.panel .note{font-size:13px;color:#9aa5af;margin:14px 0 0}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--yellow)}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:6px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink2);font-size:14px;font-weight:600;padding:10px 10px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+.status{flex:none;font-size:13px;color:var(--ink3);white-space:nowrap}
+.status.warn{color:var(--bad)}
+@media(max-width:900px){.bar{position:static}}
+
+/* sections */
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+section .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-bottom:24px;align-items:end}
+@media(max-width:860px){section .head{grid-template-columns:minmax(0,1fr)}}
+section .head p{color:var(--ink2);margin:0}
+.step{display:inline-block;background:var(--yellow);color:var(--blk);font-weight:800;font-size:13px;padding:2px 10px;border-radius:6px;margin-bottom:10px}
+label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+label small{font-weight:400;color:var(--ink3)}
+input,textarea,select{width:100%;font:16px/1.45 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--edge);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:96px;resize:vertical;overflow:hidden;line-height:1.55}
+textarea.tall{min-height:170px}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.field{margin-bottom:14px}
+.hint{font-size:13px;color:var(--ink3);margin-top:4px}
+button{font:600 15px Poppins,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--tint)}
+button.main{background:var(--blue);border-color:var(--blue);color:var(--blk)}
+button.main:hover{filter:brightness(1.07)}
+button.x{min-height:44px;width:44px;padding:0;color:var(--ink3);background:transparent;border-color:transparent;font-size:22px;line-height:1}
+button.x:hover{color:var(--bad);background:transparent}
+.add{margin-top:6px}
+
+/* rows of cards */
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+.row .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.row label{font-size:13px;margin-bottom:4px}
+
+/* import */
+.imp{background:var(--tint);border:2px dashed var(--blue);border-radius:14px;padding:18px;margin-bottom:22px}
+.imp h3{margin-bottom:4px}
+.imp .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:12px}
+.imp textarea{min-height:110px;font-size:14px}
+.imp details{margin-top:12px;font-size:14px;color:var(--ink2)}
+.aipr{white-space:pre-wrap;background:var(--field);border:1.5px solid var(--edge);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);margin:10px 0 0;max-height:320px;overflow:auto}
+.imp summary{cursor:pointer;font-weight:600;min-height:32px}
+.imp ol{margin:6px 0 0;padding-left:20px}
+.drop{display:flex;flex-direction:column;gap:8px}
+.drop input[type=file]{padding:9px;background:var(--field)}
+#impres{margin-top:14px;display:none}
+#impres .scroll{margin:10px 0}
+#impres table{min-width:520px}
+
+.calimp{background:var(--tint);border:2px dashed var(--blue);border-radius:14px;padding:16px;margin-bottom:14px}
+.calimp details{margin-top:10px;font-size:14px;color:var(--ink2)}
+.calimp summary{cursor:pointer;font-weight:600;min-height:32px}
+.calimp ol{margin:6px 0 0;padding-left:20px}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--blue);font:600 15px Poppins,system-ui,sans-serif;color:var(--ink);cursor:pointer;margin:0}
+.filebtn:hover{background:var(--card)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.vh:focus-visible+.filebtn{outline:3px solid var(--blue);outline-offset:2px}
+.prop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.prop button[disabled]{opacity:.55;cursor:default}
+.block{margin-bottom:26px}
+.wl{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.ll-head,.ll{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.ll-head{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-bottom:6px}
+.ll-head span:first-child{color:var(--bad)}.ll-head span:nth-child(3){color:var(--good)}
+.ll{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.ll textarea{min-height:72px}
+.ll-arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--yellow);color:var(--blk);justify-self:center}
+.ll-m{display:none}
+.ta-head,.ta{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,.85fr) minmax(0,.75fr) 44px;gap:8px;align-items:center}
+.ta .sc{font-weight:900;font-size:18px;text-align:center;border-radius:10px;padding:8px 4px;background:var(--card)}
+.ta .sc.hi{background:var(--blue);color:var(--blk)}.ta .sc.mid{background:var(--yellow);color:var(--blk)}
+.ta-order{margin:14px 0 0;padding-left:20px}.ta-order li{margin-bottom:4px}
+.ta-head{font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.ta{margin-bottom:8px}
+.ta-out{background:var(--blk);color:#fff;border-radius:14px;padding:18px;margin-top:14px}
+.ta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ta-grid .q{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border:2px solid #2b3640}
+.ta-grid .q b{font-size:15px}.ta-grid .q span{font-size:13px;color:#c4ccd3}
+.ta-grid .q em{font-style:normal;font-weight:900;font-size:26px;line-height:1.1;margin-top:4px}
+.ta-grid .q small{font-size:12px;color:#9aa5af}
+.q-keep{border-color:var(--yellow)!important}.q-keep em{color:var(--yellow)}
+.q-del{border-color:var(--blue)!important}.q-del em{color:var(--blue)}
+.q-sys em,.q-grow em{color:#fff}
+.ta-big{margin-top:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.ta-head{display:none}.ta{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.ta .ta-task{grid-column:1/-1}.ta .x{justify-self:end}.ta-big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.ll-head{display:none}.ll{grid-template-columns:minmax(0,1fr) 44px}.ll-m{display:block;font-size:13px;font-weight:700;color:var(--ink2);grid-column:1}
+.ll textarea{grid-column:1}.ll .x{grid-column:2;grid-row:2}.ll-arrow{grid-column:1;justify-self:start;transform:rotate(90deg);width:32px;height:32px}}
+.big2{padding:22px;background:var(--card)}
+.big2 .row{background:var(--bg)}
+.row.ta .f{grid-template-columns:minmax(0,1fr)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.modes label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border:2px solid var(--edge);border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;flex:1 1 220px}
+.modes input{width:auto;min-height:0;margin:0;accent-color:var(--blue)}
+.modes label:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.warn{background:#fff4c2;color:#3a2f00;border-left:5px solid var(--yellow);border-radius:8px;padding:10px 12px;font-size:14px;margin:0 0 14px}
+.how{font-size:13px;color:#c4ccd3;margin:0 0 14px}
+/* numbers table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--ink3);font-weight:600;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td input{min-height:40px;padding:8px;text-align:right;font-size:16px}
+td.note input{text-align:left}
+tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.num{font-variant-numeric:tabular-nums}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.mt{min-width:1180px}
+.mt tr.grp th{text-align:center;border-bottom:2px solid #FFDE00}
+.mt td.g{font-weight:700}
+.plan{min-width:840px}
+td.flash input{background:var(--tint)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.out{background:var(--blk);color:#fff;border-radius:14px;padding:22px}
+.out dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;margin:0}
+.out dt{color:#c4ccd3}
+.out dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.out dd.hi{color:var(--yellow);font-size:22px;font-weight:900}
+.out .sep{grid-column:1/-1;border-top:1px solid #2b3640;margin:4px 0}
+.out .pos{color:#5fd38d}.out .neg{color:#ff8b7d}
+.bars{margin-top:18px}
+.bars .b{display:grid;grid-template-columns:34px minmax(0,1fr) 86px;gap:8px;align-items:center;font-size:13px;margin-bottom:4px;color:#c4ccd3}
+.bars .t{height:14px;background:#1f2a33;border-radius:4px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--blue)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+
+/* okrs */
+.obj{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:18px;margin-bottom:16px}
+.kr{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) 44px;gap:8px;margin-top:8px}
+@media(max-width:640px){.task{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.task .w{grid-column:1/-1}}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:start}
+
+.end{background:var(--blk);color:#fff;border:0}
+.end .head p{color:#c4ccd3}
+.end label{color:#fff;font-weight:700}
+.end textarea{background:#fff;border:2px solid var(--blue);color:#0b0f12}
+.end button{color:#fff}
+.end button.main{color:var(--blk)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+#copyout{display:none;margin-top:12px;min-height:220px}
+.sub-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.sub-row{grid-template-columns:1fr}}
+.foot{padding:28px 0 40px;color:var(--ink3);font-size:13px}
+
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="gears" viewBox="0 0 330 260" aria-hidden="true"><path fill="#ffde00" fill-rule="evenodd" transform="translate(0 50) scale(1.05)" d="M196.0 100.0 L194.8 115.0 L174.2 124.1 L169.5 135.4 L177.7 156.4 L167.9 167.9 L145.8 163.1 L135.4 169.5 L129.7 191.3 L115.0 194.8 L100.0 178.0 L87.8 177.0 L70.3 191.3 L56.4 185.5 L54.2 163.1 L44.8 155.2 L22.3 156.4 L14.5 143.6 L25.8 124.1 L23.0 112.2 L4.0 100.0 L5.2 85.0 L25.8 75.9 L30.5 64.6 L22.3 43.6 L32.1 32.1 L54.2 36.9 L64.6 30.5 L70.3 8.7 L85.0 5.2 L100.0 22.0 L112.2 23.0 L129.7 8.7 L143.6 14.5 L145.8 36.9 L155.2 44.8 L177.7 43.6 L185.5 56.4 L174.2 75.9 L177.0 87.8 Z M66.0 100.0 a34.0 34.0 0 1 0 68.0 0 a34.0 34.0 0 1 0 -68.0 0 Z"/><path fill="#38b6ff" fill-rule="evenodd" transform="translate(170 40) scale(.72)" d="M196.0 100.0 L194.5 116.7 L173.3 126.7 L167.5 139.0 L173.5 161.7 L161.7 173.5 L139.0 167.5 L126.7 173.3 L116.7 194.5 L100.0 196.0 L86.5 176.8 L73.3 173.3 L52.0 183.1 L38.3 173.5 L40.2 150.1 L32.5 139.0 L9.8 132.8 L5.5 116.7 L22.0 100.0 L23.2 86.5 L9.8 67.2 L16.9 52.0 L40.2 49.9 L49.9 40.2 L52.0 16.9 L67.2 9.8 L86.5 23.2 L100.0 22.0 L116.7 5.5 L132.8 9.8 L139.0 32.5 L150.1 40.2 L173.5 38.3 L183.1 52.0 L173.3 73.3 L176.8 86.5 Z M66.0 100.0 a34.0 34.0 0 1 0 68.0 0 a34.0 34.0 0 1 0 -68.0 0 Z"/></svg>
+  <div class="wrap">
+    <img class="logo" src="gmm-logo.png" alt="Gym Member Machine" width="640" height="178">
+  </div>
+  <div class="wrap grid">
+    <div>
+      <h1>Your <span class="y">2027</span> Annual Review</h1>
+      <p class="lead">It's that time of year. Look back at 2026, decide what 2027 has to look like for you to be thrilled, then build the plan to get there. Work top to bottom. Everything saves as you go, so come back to it whenever you want, and we'll go through it together on your goal call.</p>
+      <div class="who">
+        <div><label for="gym">Gym</label><input id="gym" data-k="gym" autocomplete="organization" placeholder="Your gym’s name"></div>
+        <div><label for="owner">Your name</label><input id="owner" data-k="owner" autocomplete="name" placeholder="First and last name"></div>
+      </div>
+    </div>
+    <div class="panel" aria-live="polite">
+      <div class="goalline empty" id="goalline">Your #1 goal shows up here once you set it in step 4.</div>
+      <div class="big">
+        <div><b data-o="T">—</b><span>2027 revenue target</span></div>
+        <div><b data-o="dec">—</b><span>December monthly revenue</span></div>
+        <div><b data-o="newpm">—</b><span>new members a month</span></div>
+        <div><b data-o="spend">—</b><span>ad spend a month</span></div>
+      </div>
+      <p class="note">These fill in as you work through your numbers and targets below.</p>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <nav class="nav" aria-label="Sections">
+      <a href="#numbers">Numbers</a><a href="#look-back">Look back</a><a href="#vision">Vision</a><a href="#goal">#1 goal</a><a href="#targets">Targets</a><a href="#okrs">OKRs</a><a href="#more-less">More / less</a><a href="#questions">Hard questions</a><a href="#quarters">Quarters</a><a href="#events">Events</a><a href="#wrap-up">Wrap up</a>
+    </nav>
+    <div class="status" id="status" role="status">Loading…</div>
+  </div>
+</div>
+
+<main>
+
+<section id="numbers"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 1</div><h2>Your 2026 numbers</h2></div>
+    <p>Pull up your P&amp;L. Bring it in below or type revenue and expenses for each month of 2026, and 2025 if you have it, so you can see the trend. Use the notes for the headlines: hires, fires, promos, price changes, anything that moved the needle.</p>
+  </div>
+  <div class="imp" id="import">
+    <h3>Skip the typing: bring in your P&amp;L</h3>
+    <p style="margin:0;color:var(--ink2)">Export your profit and loss by month from QuickBooks, Xero, Wave, or your bookkeeper's spreadsheet and drop it in. I'll pull total revenue and total expenses for each month. You'll see what it found before anything gets filled in.</p>
+    <div class="opts">
+      <div class="drop">
+        <label for="impfile">Upload your export <small>(Excel or CSV)</small></label>
+        <input id="impfile" type="file" accept=".csv,.xlsx,.xls,text/csv">
+      </div>
+      <div>
+        <label for="imppaste">Or copy the rows from your spreadsheet and paste them here</label>
+        <textarea id="imppaste" placeholder="Paste the month headers plus your revenue and expense rows"></textarea>
+        <div class="acts" style="margin-top:8px"><button data-act="readpaste">Read what I pasted</button></div>
+      </div>
+    </div>
+    <details id="aiprompt">
+      <summary>No export? Have ChatGPT or Claude build it for you</summary>
+      <ol>
+        <li>Open ChatGPT or Claude and attach your P&amp;L reports (PDFs are fine) or your bank statements for 2025 and 2026.</li>
+        <li>Copy the prompt below, paste it in and send it.</li>
+        <li>Copy the CSV it gives you, paste it in the box above and press <b>Read what I pasted</b>. Check the months it found before you fill them in.</li>
+      </ol>
+      <pre id="aiprompt-text" class="aipr">I&#x27;m doing my gym&#x27;s 2027 annual review and need my monthly numbers as a CSV.
+
+I&#x27;ve attached my profit and loss reports (or bank statements). Using only what&#x27;s in those files:
+
+1. For every month from January 2025 through December 2026, find:
+   - Revenue: total income for the month (memberships, sales, everything that came in, minus refunds)
+   - Expenses: everything the business spent that month, including cost of goods sold. On a P&amp;L this is total income minus net income.
+2. If all I gave you is bank statements: count deposits as revenue and withdrawals as expenses, but leave out transfers between my own accounts, loans and owner draws.
+3. Give me the result as a CSV with exactly this header and nothing else:
+Month,Revenue,Expenses
+4. One row per month, written like Jan 2025, Feb 2025, through Dec 2026.
+5. Plain numbers only: no dollar signs, no commas, rounded to whole dollars.
+6. If a month isn&#x27;t in my files or isn&#x27;t finished yet, leave Revenue and Expenses blank for that month. Don&#x27;t estimate or fill anything in.
+7. Put the CSV in one code block. After it, tell me in a line or two anything you weren&#x27;t sure about, like a month that looked off or a file you couldn&#x27;t read.</pre>
+      <div class="acts" style="margin-top:8px"><button class="main" data-act="copyprompt">Copy the prompt</button><span class="hint" id="aiprompt-note" aria-live="polite"></span></div>
+    </details>
+    <details>
+      <summary>How to export a monthly P&amp;L</summary>
+      <ol>
+        <li><b>QuickBooks Online:</b> Reports, then Profit and Loss. Set the dates to Jan 1 through Dec 31, 2026, set Display columns by to Months, run the report, then Export to Excel.</li>
+        <li><b>Xero:</b> Reports, then Profit and Loss. Set the month to December 2026, compare with the previous 11 months, update, then export to Excel.</li>
+        <li><b>Anything else:</b> any sheet with one column per month and a total revenue and total expenses row works. Ask your bookkeeper for a "monthly P&amp;L for 2026."</li>
+      </ol>
+    </details>
+    <div id="impres" aria-live="polite"></div>
+  </div>
+  <div class="scroll">
+    <table class="mt">
+      <thead><tr class="grp"><th></th><th colspan="3">Revenue</th><th colspan="3">Expenses</th><th colspan="3">Net</th><th colspan="3">Net %</th><th></th></tr>
+      <tr><th>Month</th><th>2026</th><th>2025</th><th>Growth</th><th>2026</th><th>2025</th><th>Growth</th><th>2026</th><th>2025</th><th>Growth</th><th>2026</th><th>2025</th><th>Change</th><th>Notes</th></tr></thead>
+      <tbody id="months"></tbody>
+      <tfoot><tr><td>Year</td><td class="num" data-o="r26">—</td><td class="num" data-o="r25">—</td><td class="num g" data-o="dr">—</td><td class="num" data-o="e26">—</td><td class="num" data-o="e25">—</td><td class="num g" data-o="de">—</td><td class="num" data-o="n26">—</td><td class="num" data-o="n25">—</td><td class="num g" data-o="dn">—</td><td class="num" data-o="np26">—</td><td class="num" data-o="np25">—</td><td class="num g" data-o="dnp">—</td><td></td></tr></tfoot>
+    </table>
+  </div>
+  <p class="hint" id="ygnote" aria-live="polite"></p>
+</div></section>
+
+<section id="look-back"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 2</div><h2>Look back on 2026</h2></div>
+    <p>Scroll back through your calendar. What sticks out? Note the big events, the trends, and the stuff you want to do more or less of. Then be honest about what went right and what didn't.</p>
+  </div>
+  <div class="block">
+    <div>
+      <h3>1. Calendar headlines</h3>
+      <div class="calimp">
+        <p style="margin:0 0 8px"><b>Let your calendar jog your memory.</b> I'll scan your 2026 calendar and suggest headlines. You pick which ones to keep.</p>
+        <div class="acts" style="margin-top:0">
+          <button class="main" id="calscan" data-act="calscan" hidden>Scan my Google Calendar</button>
+          <input id="calfile" class="vh" type="file" accept=".ics,.zip,text/calendar,application/zip">
+          <label class="filebtn" for="calfile">Upload a calendar export</label>
+        </div>
+        <details>
+          <summary>How to export your Google Calendar</summary>
+          <ol>
+            <li>On a computer, open Google Calendar, click the gear, then Settings.</li>
+            <li>Click Import &amp; export, then Export. It downloads a .zip file.</li>
+            <li>Upload that .zip here as is. Using Apple Calendar or Outlook? Export an .ics file and upload that.</li>
+          </ol>
+        </details>
+        <p class="hint" id="calnote" style="margin:8px 0 0"></p>
+        <div id="calres" aria-live="polite"></div>
+      </div>
+      <div id="sugg" aria-live="polite"></div>
+      <div id="headlines"></div>
+      <button class="add" data-act="add" data-list="headlines">Add a headline</button>
+      <span class="hint" style="margin-left:10px">Press Enter for the next one</span>
+    </div>
+  </div>
+  <div class="block" id="timeaudit">
+    <h3>2. Where your weeks go: mini time audit</h3>
+    <p class="hint" style="margin:0 0 12px">List what fills a normal week for you: coaching, sales calls, the front desk, cleaning, social posts, payroll, all of it. Put the hours each one takes, whether you love it or hate it, whether you're great at it or suck at it. Add what it would cost to pay someone to do it and how long it would take to train them, and you'll see what handing it off really costs and gives back.</p>
+    <div class="ta-head" aria-hidden="true"><span>What you do</span><span>Hours a week</span><span>Love it?</span><span>Good at it?</span><span>Pay someone $/hr</span><span>Hours to train them</span><span>Hand-off score</span><span></span></div>
+    <div id="talist"></div>
+    <div class="acts" style="margin-top:6px"><button class="add" style="margin:0" data-act="addta">Add another</button>
+      <label for="ta-rate" style="margin:0 0 0 auto;display:flex;align-items:center;gap:8px;font-weight:600">What's an hour of your time worth? <small>$</small><input id="ta-rate" data-k="timeAudit.myRate" inputmode="decimal" placeholder="e.g. 150" style="width:120px"></label></div>
+    <div class="ta-out" aria-live="polite">
+      <div class="ta-grid">
+        <div class="q q-keep"><b>Love it + great at it</b><span>Your zone. Protect this time.</span><em data-o="taq-keep">0 hrs</em><small data-o="taq-keep-l"></small></div>
+        <div class="q q-sys"><b>Hate it + great at it</b><span>You're good at it, but it drains you. Systemize it, then hand it off.</span><em data-o="taq-sys">0 hrs</em><small data-o="taq-sys-l"></small></div>
+        <div class="q q-grow"><b>Love it + suck at it</b><span>Get trained or get help, or it keeps costing you.</span><em data-o="taq-grow">0 hrs</em><small data-o="taq-grow-l"></small></div>
+        <div class="q q-del"><b>Hate it + suck at it</b><span>Hand this off first.</span><em data-o="taq-del">0 hrs</em><small data-o="taq-del-l"></small></div>
+      </div>
+      <div class="big ta-big">
+        <div><b data-o="ta-total">0</b><span>hours a week in the business</span></div>
+        <div><b data-o="ta-free">0</b><span>hours a week you could hand off (everything you hate)</span></div>
+        <div><b data-o="ta-cost">—</b><span>a month to pay someone for those hours</span></div>
+        <div><b data-o="ta-train">—</b><span>of your time, once, to train them</span></div>
+      </div>
+      <div id="ta-order-wrap" hidden><p style="margin:14px 0 0;font-weight:700">Hand off in this order</p><ol class="ta-order" id="ta-order"></ol></div>
+      <p class="hint" data-o="ta-note" style="margin:10px 0 0"></p>
+      <p class="hint" style="margin:6px 0 0;color:#9aa5af">Hand-off score: out of 100. Hating it, being bad at it and more hours a week push it up. More hours to train someone pull it down, because it takes longer to pay off. Paying someone far less than your hour is worth pushes it up. Things you love and are great at score 0. 60 or more: hand it off. 35 to 59: systemize it or get help first.</p>
+    </div>
+  </div>
+  <div class="wl">
+    <div class="card big2">
+      <h3><label for="wins" style="font-size:20px;color:var(--ink);margin:0">Wins</label></h3>
+      <p class="hint" style="margin:0 0 10px">What do you have to celebrate this year? What went well? Big and small, one per line.</p>
+      <textarea id="wins" data-k="wins" class="tall" placeholder="e.g. Best January ever: 31 new members&#10;Hired our first full-time coach&#10;Raised prices without losing anyone"></textarea>
+    </div>
+    <div class="card big2">
+      <h3 style="font-size:20px">Losses &amp; lessons</h3>
+      <p class="hint" style="margin:0 0 10px">On the left, what went wrong or what you'd do differently. On the right, the lesson you're taking into 2027.</p>
+      <div id="lessons"></div>
+      <button class="add" data-act="add" data-list="lessons">Add another</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="vision"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 3</div><h2>Your perfect 2027</h2></div>
+    <p>What would have to be true 12 months from now for you to be absolutely thrilled with where your life and your gym are at? If it helps, picture 3 or 10 years out and work backwards. If you want to be at Z in 3 years, where do you have to be a year from now?</p>
+  </div>
+  <div class="cols2" id="visionq"></div>
+  <h3 style="margin-top:28px">Goal storm</h3>
+  <p style="color:var(--ink2)">Get every idea out. One per line, no filtering yet. Then look for the ones with leverage: the goal that makes three others easier.</p>
+  <div class="cols2" id="storm"></div>
+</div></section>
+
+<section id="goal"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 4</div><h2>Your #1 goals for 2027</h2></div>
+    <p>Out of everything above, what's the one business goal that, if you hit it, makes 2027 a win? Make it a number with a date. This is the goal we'll track with you all year. Then pick the one personal goal that matters most to you.</p>
+  </div>
+  <div class="card">
+    <h3 style="font-size:20px">#1 business goal</h3>
+    <div class="field"><label for="g-st">The goal in one sentence <small>e.g. Hit 250 active members by December 31</small></label><input id="g-st" data-k="goal.statement"></div>
+    <div class="cols3">
+      <div class="field"><label for="g-m">What you're measuring</label>
+        <select id="g-m" data-k="goal.metric"><option value="">Pick one</option><option>Active members</option><option>Monthly revenue</option><option>Annual revenue</option><option>Net profit %</option><option>Other</option></select></div>
+      <div class="field"><label for="g-s">Where you are today</label><input id="g-s" data-k="goal.start" inputmode="decimal"></div>
+      <div class="field"><label for="g-t">Where you want to be</label><input id="g-t" data-k="goal.target" inputmode="decimal"></div>
+      <div class="field"><label for="g-d">By when</label><input id="g-d" data-k="goal.deadline" type="date"></div>
+    </div>
+    <div class="field" style="margin:0"><label for="g-w">Why it matters to you</label><textarea id="g-w" data-k="goal.why" rows="3"></textarea></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:20px">#1 personal goal</h3>
+    <div class="field"><label for="p-st">The goal in one sentence <small>e.g. Take two full weeks off with the family</small></label><input id="p-st" data-k="pgoal.statement"></div>
+    <div class="cols3">
+      <div class="field"><label for="p-m">How you'll know you hit it</label><input id="p-m" data-k="pgoal.measure" placeholder="e.g. Both weeks on the calendar and taken"></div>
+      <div class="field"><label for="p-d">By when</label><input id="p-d" data-k="pgoal.deadline" type="date"></div>
+    </div>
+    <div class="field" style="margin:0"><label for="p-w">Why it matters to you</label><textarea id="p-w" data-k="pgoal.why" rows="3"></textarea></div>
+  </div>
+</div></section>
+
+<section id="targets"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 5</div><h2>Work your numbers backwards</h2></div>
+    <p>Put in your revenue target and where you are today. This works it back to how many new members you need every month, how many of those can come from referrals and reactivation, and what that means in leads and ad spend. Pick whether each month grows by the same percent over 2026, so your busy and slow months stay where they are, or climbs steadily from where you finished December.</p>
+  </div>
+  <div class="calc">
+    <div class="card">
+      <p style="margin:0 0 8px;font-weight:700">How should 2027 build?</p>
+      <div class="modes" role="radiogroup" aria-label="How 2027 builds">
+        <label><input type="radio" name="mode" value="pct" data-k="calc.mode" id="mode-pct">Percent growth over each 2026 month</label>
+        <label><input type="radio" name="mode" value="ramp" data-k="calc.mode" id="mode-ramp">Steady climb from December 2026</label>
+      </div>
+      <div class="cols3" id="calcin"></div>
+    </div>
+    <div class="out">
+      <p class="warn" id="calcwarn" hidden></p>
+      <p class="how" id="calchow"></p>
+      <dl>
+        <dt>Growth over 2026</dt><dd data-o="growth">—</dd>
+        <dt>December 2027 monthly revenue</dt><dd data-o="dec2">—</dd>
+        <dt>Monthly revenue gap to close</dt><dd data-o="gap">—</dd>
+        <div class="sep"></div>
+        <dt>New members needed a month</dt><dd class="hi" data-o="newpm2">—</dd>
+        <dt>From referrals, reactivation and organic</dt><dd data-o="rro">—</dd>
+        <dt>From ads</dt><dd data-o="paid">—</dd>
+        <dt>Ad leads needed a month</dt><dd data-o="leads">—</dd>
+        <dt>Ad spend a month</dt><dd class="hi" data-o="spend2">—</dd>
+        <div class="sep"></div>
+        <dt>Profit target for the year</dt><dd data-o="profit">—</dd>
+        <dt>Expense budget for the year</dt><dd data-o="expb">—</dd>
+      </dl>
+      <div class="bars" id="mbars" aria-label="2027 monthly revenue targets"></div>
+    </div>
+  </div>
+  <h3 style="margin-top:32px">Month by month</h3>
+  <div class="scroll">
+    <table class="plan">
+      <thead><tr><th>Month</th><th>Revenue target</th><th>vs 2026</th><th>Members needed</th><th>Expected to cancel</th><th>New members</th><th>From referrals &amp; organic</th><th>Ad leads</th><th>Ad spend</th></tr></thead>
+      <tbody id="plan"></tbody>
+    </table>
+  </div>
+  <p class="hint">Members needed each month = members today plus the extra revenue you need that month divided by what a new member pays you. Ad numbers use your lead-to-member rate and cost per lead.</p>
+</div></section>
+
+<section id="okrs"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 6</div><h2>What has to happen</h2></div>
+    <p>Objective: your target. Key results: about three for each objective that, if you hit them, make missing the objective impossible. Assignments: who does what by when to hit each key result.</p>
+  </div>
+  <div id="okrlist"></div>
+  <button class="add" data-act="addobj">Add an objective</button>
+</div></section>
+
+<section id="more-less"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 7</div><h2>Do more of. Do less of.</h2></div>
+    <p>Think habit stacking, impossible-to-miss reminders, and tactics that make missing your assignments impossible. Then your NOT to-do list: what do you need to stop doing to crush the everloving shit out of your goals?</p>
+  </div>
+  <h3>Do more of</h3>
+  <div id="doMore"></div>
+  <button class="add" data-act="add" data-list="doMore">Add one</button>
+  <h3 style="margin-top:28px">Do less of</h3>
+  <div id="doLess"></div>
+  <button class="add" data-act="add" data-list="doLess">Add one</button>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 8</div><h2>The hard questions</h2></div>
+    <p>Skip these and the plan stays comfortable. The thing you're avoiding is usually the thing holding you back.</p>
+  </div>
+  <div class="cols" id="hardq"></div>
+</div></section>
+
+<section id="quarters"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 9</div><h2>Working backwards by quarter</h2></div>
+    <p>Break the year into quarters so you always know if you're on pace. Pick the few numbers that matter and set where each one needs to be at the end of every quarter.</p>
+  </div>
+  <div id="quarterlist"></div>
+  <div class="acts"><button data-act="add" data-list="quarters">Add a number</button><button data-act="fillq">Fill from my targets</button></div>
+</div></section>
+
+<section id="events"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 10</div><h2>Major events</h2></div>
+    <p>Challenges, open houses, member events, launches. For each one: when it happens, when prep starts, when promotion starts. Then put it in your calendar now.</p>
+  </div>
+  <div id="eventlist"></div>
+  <button class="add" data-act="add" data-list="events">Add an event</button>
+</div></section>
+
+<section id="wrap-up" class="end"><div class="wrap">
+  <div class="head">
+    <div><div class="step">Step 11</div><h2>Wrap it up</h2></div>
+    <p>Closing thoughts, next actions, and the first thing you're doing on January 2.</p>
+  </div>
+  <label for="notes">Summary and notes</label>
+  <textarea id="notes" data-k="notes" rows="6"></textarea>
+  <div class="acts">
+    <button class="main" data-act="pdf">Download my review as a PDF</button>
+    <button class="add" data-act="copy" style="margin:0">Copy it as text</button>
+    <span id="copymsg" style="color:var(--nightsub);font-size:14px"></span>
+  </div>
+  <textarea id="copyout" readonly aria-label="Your review as text"></textarea>
+  <div class="block" id="submitbox" hidden style="margin-top:22px">
+    <h3>Save &amp; email my PDF</h3>
+    <p class="hint">Get your whole review as a PDF and a copy in your inbox. If you're a GMM client, your coach gets a copy too, so your 2027 plan is in front of both of you on your next call. Changed something? Send it again.</p>
+    <div class="sub-row">
+      <div><label for="sb-name">Your name</label><input id="sb-name" data-k="contact.name" autocomplete="name"></div>
+      <div><label for="sb-email">Email to send it to</label><input id="sb-email" data-k="contact.email" type="email" autocomplete="email" inputmode="email"></div>
+    </div>
+    <div class="acts"><button class="main" data-act="submit">Save my PDF &amp; email it to me</button><span id="submitmsg" style="font-size:14px"></span></div>
+  </div>
+</div></section>
+
+</main>
+<div class="foot wrap" id="footnote">Your answers save to this page as you type. Only you and the GMM team can see them.</div>
+
+<script>
+{
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const VISION=[['thrilled','12 months from now, what has to be true for you to be thrilled?'],['time','Where are you spending your time?'],['days','What do your days look like?'],['business','What does your gym look like?'],['you','What do you look like?'],['family','What is your family doing?']];
+const STORM=[['family','Family & friends'],['travel','Travel & experiences'],['charity','Charity & community'],['personal','Personal development'],['hobbies','Hobbies'],['physical','Physical'],['financial','Financial'],['fuckit','Fuck it'],['work','Work related'],['business','Business']];
+const HARD=[['challenges','What are your biggest challenges right now? Have you addressed them above? Is it a who problem or a skill problem?'],['monsters','What monsters do you keep pushing under the bed? What decision have you been putting off?'],['blindspots','Where are your blind spots?'],['people','Who do you need to spend more time around? Less?'],['become','Who do you need to become to hit these goals without forcing it? What habits and systems does that person have?'],['dark',"Are you in an existential crisis and want to get a little dark? What happens if you don't do the things you've committed to on this sheet? How dark? Be your own Ghost of Christmas Yet to Come, Ebenezer Scrooge, and walk down the path of what happens if you don't change the things you're committing to change on this sheet."]];
+const CALC=[['T','2027 revenue target for the year','$','e.g. 1,000,000 or 1M'],['margin','Target profit margin','%','e.g. 25'],['members','Active members today','#','e.g. 180'],['rev0','Monthly revenue today','$','your last full month'],['nv','What a new member pays you a month','$','average'],['churn','Monthly cancel rate','%','e.g. 4'],['l2c','Ad lead to member rate','%','e.g. 11'],['cpl','Cost per ad lead','$','e.g. 25'],['rroL','Referral, reactivation and organic leads a month','#','e.g. 10'],['rroC','Close rate on those leads','%','e.g. 40']];
+const LISTS={
+  headlines:{blank:{text:''},fields:[['text','Headline','e.g. Hired a second front desk person in March','w']]},
+  lessons:{ta:true,blank:{mistake:'',lesson:''},fields:[['mistake','Mistake or food for thought','e.g. Let a staff problem go too long before fixing it'],['lesson','Lesson','e.g. Weekly check-ins with every coach. Fix it or cut it in 30 days.']]},
+  doMore:{ta:true,blank:{item:'',target:'',tactic:'',wcgw:'',carrots:''},fields:[['item','Do more of','e.g. Work out every morning'],['target','Target','e.g. 5 workouts a week'],['tactic','Tactic','e.g. Clothes by the bed, alarm for bedtime too'],['wcgw','What could go wrong → solve','e.g. Late nights → hard stop at 9:30'],['carrots','Carrots & sticks','e.g. $50 to a friend every week I miss']]},
+  doLess:{ta:true,blank:{item:'',barriers:'',alarms:'',sticks:''},fields:[['item','Do less of','e.g. Doomscrolling'],['barriers','Barriers','e.g. Apps off my phone, focus mode 6 to 10am'],['alarms','Smoke alarms','e.g. Daily screen time report'],['sticks','Sticks','e.g. Pay $20 every day I go over']]},
+  quarters:{blank:{metric:'',q1:'',q2:'',q3:'',q4:'',eoy:''},fields:[['metric','Number','e.g. Active members'],['q1','Q1',''],['q2','Q2',''],['q3','Q3',''],['q4','Q4',''],['eoy','End of year target','']]},
+  events:{blank:{event:'',date:'',prep:'',promo:''},fields:[['event','Event','e.g. Spring challenge'],['date','When',''],['prep','Prep starts',''],['promo','Promotion starts','']],dates:['date','prep','promo']}
+};
+const ORDER=['headlines','lessons','doMore','doLess','quarters','events'];
+const HOST={headlines:'headlines',lessons:'lessons',doMore:'doMore',doLess:'doLess',quarters:'quarterlist',events:'eventlist'};
+const blankTask=()=>({who:'',what:'',when:''});
+const SUBMIT_URL='https://gymmembermachine.app.n8n.cloud/webhook/annual-review/submit';/* set on the hosted version: GMM's n8n webhook */
+const blankTa=()=>({task:'',hours:'',love:'',skill:'',rate:'',train:''});
+const blankKr=()=>({kr:'',tasks:[blankTask(),blankTask()]});
+const blankObj=()=>({objective:'',krs:[blankKr(),blankKr(),blankKr()]});
+function defaults(){
+  const s={schema:'gmm.annual-review.v1',year:2027,gym:'',owner:'',
+    months:MONTHS.map(()=>({r26:'',e26:'',r25:'',e25:'',note:''})),
+    wins:'',vision:{},storm:{},goal:{statement:'',metric:'',start:'',target:'',deadline:'2027-12-31',why:''},
+    calc:{},okrs:[blankObj()],prompts:{},notes:'',suggested:[],
+    timeAudit:{myRate:'',rows:[blankTa(),blankTa(),blankTa()]},pgoal:{statement:'',measure:'',deadline:'2027-12-31',why:''}, contact:{name:'',email:''}};
+  for(const k of ORDER)s[k]=[{...LISTS[k].blank}];
+  s.lessons.push({...LISTS.lessons.blank});
+  return s;
+}
+function merge(base,inc){
+  if(!inc||typeof inc!=='object')return base;
+  for(const k of Object.keys(inc)){
+    const b=base[k],v=inc[k];
+    if(Array.isArray(v))base[k]=JSON.parse(JSON.stringify(v));
+    else if(v&&typeof v==='object'&&b&&typeof b==='object'&&!Array.isArray(b))merge(b,v);
+    else base[k]=v;
+  }
+  return base;
+}
+let state=defaults();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getP=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],state);
+function setP(p,v){const ks=p.split('.');let o=state;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=v}
+const num=v=>{if(v==null||v==='')return NaN;const t=String(v).replace(/[$,%\s]/g,'');const m=t.match(/^(-?\d*\.?\d+)([kKmM])?$/);if(!m)return NaN;let x=parseFloat(m[1]);if(m[2])x*=/k/i.test(m[2])?1e3:1e6;return isFinite(x)?x:NaN};
+const ok=x=>typeof x==='number'&&isFinite(x);
+const money=x=>ok(x)?(x<0?'-':'')+'$'+Math.round(Math.abs(x)).toLocaleString('en-US'):'—';
+const pct=(x,d=0)=>ok(x)?(x*100).toFixed(d)+'%':'—';
+const cnt=x=>{if(!ok(x))return '—';const c=Math.ceil(x-1e-9);return (c<=0?0:c).toLocaleString('en-US')};
+const signed=x=>ok(x)?(x>=0?'+':'')+(x*100).toFixed(0)+'%':'—';
+const growth=(a,b)=>ok(a)&&ok(b)&&b!==0&&!(a===0&&b===0)?signed((a-b)/Math.abs(b)):'—';
+const pts=(a,b)=>ok(a)&&ok(b)?((a-b)*100>=0?'+':'')+((a-b)*100).toFixed(1)+' pts':'—';
+
+/* ---------- render ---------- */
+function inp(k,ph,attrs=''){return `<input data-k="${k}" id="${k.replace(/\./g,'-')}" placeholder="${esc(ph)}" value="${esc(getP(k))}" ${attrs}>`}
+function renderMonths(){
+  $('months').innerHTML=MONTHS.map((m,i)=>`<tr><td>${m}</td>
+    <td>${inp(`months.${i}.r26`,'','inputmode="decimal" aria-label="'+m+' 2026 revenue"')}</td>
+    <td>${inp(`months.${i}.r25`,'','inputmode="decimal" aria-label="'+m+' 2025 revenue"')}</td>
+    <td class="num g" data-o="gr${i}">—</td>
+    <td>${inp(`months.${i}.e26`,'','inputmode="decimal" aria-label="'+m+' 2026 expenses"')}</td>
+    <td>${inp(`months.${i}.e25`,'','inputmode="decimal" aria-label="'+m+' 2025 expenses"')}</td>
+    <td class="num g" data-o="ge${i}">—</td>
+    <td class="num" data-o="net${i}">—</td><td class="num" data-o="netb${i}">—</td><td class="num g" data-o="gn${i}">—</td>
+    <td class="num" data-o="netp${i}">—</td><td class="num" data-o="netpb${i}">—</td><td class="num g" data-o="gnp${i}">—</td>
+    <td class="note">${inp(`months.${i}.note`,'','aria-label="'+m+' notes"')}</td></tr>`).join('');
+}
+function renderStatic(){
+  $('visionq').innerHTML=VISION.map(([k,q])=>`<div><label for="vision-${k}">${esc(q)}</label><textarea id="vision-${k}" data-k="vision.${k}" class="tall">${esc(state.vision[k]||'')}</textarea></div>`).join('');
+  $('storm').innerHTML=STORM.map(([k,q])=>`<div><label for="storm-${k}">${esc(q)}</label><textarea id="storm-${k}" data-k="storm.${k}" class="tall">${esc(state.storm[k]||'')}</textarea></div>`).join('');
+  $('hardq').innerHTML=HARD.map(([k,q])=>`<div><label for="prompts-${k}">${esc(q)}</label><textarea id="prompts-${k}" data-k="prompts.${k}" class="tall">${esc(state.prompts[k]||'')}</textarea></div>`).join('');
+  const md=state.calc.mode==='ramp'?'ramp':'pct';$('mode-pct').checked=md==='pct';$('mode-ramp').checked=md==='ramp';
+  $('calcin').innerHTML=CALC.map(([k,l,u,ph])=>`<div><label for="calc-${k}">${esc(l)} <small>(${u})</small></label><input id="calc-${k}" data-k="calc.${k}" inputmode="decimal" placeholder="${esc(ph)}" value="${esc(state.calc[k]||'')}"></div>`).join('');
+  for(const el of document.querySelectorAll('#gym,#owner,#wins,#notes,#g-st,#g-m,#g-s,#g-t,#g-d,#g-w,#p-st,#p-m,#p-d,#p-w,#sb-name,#sb-email'))el.value=getP(el.dataset.k)??'';
+}
+function renderList(name){
+  const L=LISTS[name],arr=state[name];
+  if(name==='lessons'){
+    const ta=(i,f,lab,ph)=>`<textarea id="lessons-${i}-${f}" data-k="lessons.${i}.${f}" rows="2" aria-label="${esc(lab)} ${i+1}" placeholder="${i?'':esc(ph)}">${esc(arr[i][f])}</textarea>`;
+    const [[,lm,pm],[,ll,pl]]=L.fields;
+    $(HOST[name]).innerHTML=`<div class="ll-head" aria-hidden="true"><span>Loss</span><span></span><span>Lesson</span><span></span></div>`+arr.map((row,i)=>`<div class="ll"><span class="ll-m">Loss</span>${ta(i,'mistake',lm,pm)}<span class="ll-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ll-m">Lesson</span>${ta(i,'lesson',ll,pl)}<button class="x" data-act="del" data-list="lessons" data-i="${i}" aria-label="Remove loss ${i+1}">×</button></div>`).join('');
+    growAll($(HOST[name]));return;
+  }
+  $(HOST[name]).innerHTML=arr.map((row,i)=>`<div class="row${name==='lessons'?' ta':''}"><div class="f">${L.fields.map(([f,lab,ph])=>{const id=`${name}-${i}-${f}`;const t=L.dates&&L.dates.includes(f)?'type="date"':'';return L.ta?`<div><label for="${id}">${esc(lab)}</label><textarea id="${id}" data-k="${name}.${i}.${f}" rows="2" style="min-height:64px" placeholder="${esc(ph)}">${esc(row[f])}</textarea></div>`:`<div><label for="${id}">${esc(lab)}</label><input id="${id}" data-k="${name}.${i}.${f}" ${t} placeholder="${esc(ph)}" value="${esc(row[f])}"></div>`}).join('')}</div><button class="x" data-act="del" data-list="${name}" data-i="${i}" aria-label="Remove">×</button></div>`).join('');
+  growAll($(HOST[name]));
+}
+function grow(el){if(!el||el.tagName!=='TEXTAREA'||!el.offsetParent&&el.id!=='copyout')return;el.style.height='auto';el.style.height=(el.scrollHeight+3)+'px'}
+function growAll(root){(root||document).querySelectorAll('textarea').forEach(grow)}
+addEventListener('resize',()=>growAll());
+function renderOkrs(){
+  $('okrlist').innerHTML=state.okrs.map((o,oi)=>`<div class="obj">
+    <div class="line"><div><label for="okr-${oi}">Objective ${oi+1}</label><input id="okr-${oi}" data-k="okrs.${oi}.objective" placeholder="${oi?'':'e.g. Hit 250 active members by June 30'}" value="${esc(o.objective)}"></div><button class="x" style="margin-top:26px" data-act="delobj" data-oi="${oi}" aria-label="Remove objective">×</button></div>
+    ${o.krs.map((k,ki)=>`<div class="kr">
+      <div class="line"><div><label for="kr-${oi}-${ki}">Key result ${ki+1}</label><input id="kr-${oi}-${ki}" data-k="okrs.${oi}.krs.${ki}.kr" placeholder="${oi||ki?'':'e.g. +12 members a month from ads'}" value="${esc(k.kr)}"></div><button class="x" style="margin-top:26px" data-act="delkr" data-oi="${oi}" data-k2="${ki}" aria-label="Remove key result">×</button></div>
+      ${k.tasks.map((t,ti)=>`<div class="task">
+        <input data-k="okrs.${oi}.krs.${ki}.tasks.${ti}.who" aria-label="Who" placeholder="Who" value="${esc(t.who)}">
+        <input class="w" data-k="okrs.${oi}.krs.${ki}.tasks.${ti}.what" aria-label="What" placeholder="${oi||ki||ti?'What':'e.g. Coach the front desk on lead follow-up'}" value="${esc(t.what)}">
+        <input data-k="okrs.${oi}.krs.${ki}.tasks.${ti}.when" aria-label="When" type="date" value="${esc(t.when)}">
+        <button class="x" data-act="deltask" data-oi="${oi}" data-k2="${ki}" data-t="${ti}" aria-label="Remove assignment">×</button></div>`).join('')}
+      <button class="add" data-act="addtask" data-oi="${oi}" data-k2="${ki}">Add an assignment</button>
+    </div>`).join('')}
+    <button class="add" data-act="addkr" data-oi="${oi}" style="margin-top:12px">Add a key result</button>
+  </div>`).join('');
+}
+function renderAll(){$('submitbox').hidden=!SUBMIT_URL;if(SUBMIT_URL)$('footnote').textContent='Your answers save in this browser as you type, so you can stop and come back on this device. Nothing goes to GMM until you press Save my PDF & email it to me.';renderMonths();renderStatic();ORDER.forEach(renderList);renderSugg();renderTa();renderOkrs();recompute();growAll()}
+function renderTa(){
+  const R=state.timeAudit.rows,sel=(i,f,opts,lab)=>`<select id="ta-${i}-${f}" data-k="timeAudit.rows.${i}.${f}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${R[i][f]===v?' selected':''}>${t}</option>`).join('')}</select>`;
+  $('talist').innerHTML=R.map((r,i)=>`<div class="ta"><input class="ta-task" id="ta-${i}-task" data-k="timeAudit.rows.${i}.task" aria-label="What you do" placeholder="${i?'':'e.g. Answering leads and booking intros'}" value="${esc(r.task)}"><input id="ta-${i}-hours" data-k="timeAudit.rows.${i}.hours" inputmode="decimal" aria-label="Hours a week" placeholder="hrs/wk" value="${esc(r.hours)}">${sel(i,'love',[['','Love it?'],['love','Love it'],['hate','Hate it']],'Love it or hate it')}${sel(i,'skill',[['','Good at it?'],['great','Great at it'],['suck','Suck at it']],'Great at it or suck at it')}<input id="ta-${i}-rate" data-k="timeAudit.rows.${i}.rate" inputmode="decimal" aria-label="Pay someone dollars an hour" placeholder="$/hr" value="${esc(r.rate)}"><input id="ta-${i}-train" data-k="timeAudit.rows.${i}.train" inputmode="decimal" aria-label="Hours to train them" placeholder="hrs" value="${esc(r.train)}"><span class="sc" data-o="tasc-${i}" title="Hand-off score out of 100">—</span><button class="x" data-act="delta" data-i="${i}" aria-label="Remove row ${i+1}">×</button></div>`).join('');
+  $('ta-rate').value=state.timeAudit.myRate||'';
+}
+function taScore(r){const h=num(r.hours);if(!ok(h)||h<=0||(!r.love&&!r.skill))return NaN;
+  if(r.love==='love'&&r.skill==='great')return 0;
+  const t=num(r.train),pay=num(r.rate),my=num(state.timeAudit.myRate);
+  const feel=r.love==='hate'?30:r.love==='love'?0:15, skill=r.skill==='suck'?15:r.skill==='great'?0:8;
+  const hrs=25*Math.min(h,15)/15;
+  const train=ok(t)&&t>=0?20/(1+(t/h)/2):10;
+  const cost=ok(pay)&&ok(my)&&my>0?10*Math.max(0,1-pay/my):5;
+  return Math.round(feel+skill+hrs+train+cost)}
+function taCompute(){
+  const q={keep:[0,[]],sys:[0,[]],grow:[0,[]],del:[0,[]]};let total=0,free=0,cost=0,costN=0,train=0,trainN=0,freeRated=0;
+  for(const r of state.timeAudit.rows){const h=num(r.hours);if(!ok(h)||h<=0)continue;total+=h;
+    const k=r.love==='love'?(r.skill==='suck'?'grow':'keep'):r.love==='hate'?(r.skill==='suck'?'del':'sys'):null;
+    if(k){q[k][0]+=h;if(clean(r.task))q[k][1].push(clean(r.task))}
+    if(r.love==='hate'){free+=h;const rt=num(r.rate);if(ok(rt)){cost+=h*rt*52/12;costN++;freeRated+=h}const tr=num(r.train);if(ok(tr)){train+=tr;trainN++}}}
+  const my=num(state.timeAudit.myRate);
+  return{q,total,free,cost:costN?cost:NaN,train:trainN?train:NaN,value:ok(my)&&freeRated?freeRated*my*52/12:NaN,freeRated,my};
+}
+function renderSugg(){
+  const box=$('sugg');if(!box)return;const L=Array.isArray(state.suggested)?state.suggested:[];
+  const open=L.map((x,i)=>[x,i]).filter(([x])=>x&&x.text&&!x.added&&!x.dropped);
+  if(!open.length){box.innerHTML='';return}
+  const wasOpen=!!box.querySelector('details[open]');
+  const row=([x,i])=>`<div class="prop"><div><div>${esc(x.text)}</div>${x.why?`<div class="hint">${esc(x.why)}</div>`:''}</div><div class="acts" style="margin:0;flex-wrap:nowrap"><button data-act="addsugg" data-i="${i}">Add</button><button data-act="dropsugg" data-i="${i}" aria-label="Drop this suggestion">Drop</button></div></div>`;
+  const top=open.filter(([x])=>x.top),rest=open.filter(([x])=>!x.top);
+  box.innerHTML=`<div class="calimp"><p style="margin:0 0 6px"><b>Suggested headlines</b> <span class="hint">(${top.length?'the biggest few for each month first. ':''}Add the ones that matter, drop the rest.)</span></p>`+
+    (top.length?top.map(row).join(''):'')+
+    (rest.length?(top.length?`<details${wasOpen?' open':''}><summary>${rest.length} more suggestion${rest.length>1?'s':''}</summary>${rest.map(row).join('')}</details>`:rest.map(row).join('')):'')+
+    `<div class="acts">${top.length?'<button class="main" data-act="addallsugg">Add the top picks</button>':'<button class="main" data-act="addallsugg">Add all</button>'}<button data-act="dropallsugg">Drop the rest</button></div></div>`;
+}
+
+
+/* ---------- math ---------- */
+function compute(){
+  const m=state.months.map(x=>({r26:num(x.r26),e26:num(x.e26),r25:num(x.r25),e25:num(x.e25)}));
+  const sum=k=>{const v=m.map(x=>x[k]).filter(ok);return v.length?v.reduce((a,b)=>a+b,0):NaN};
+  const o={m,r26:sum('r26'),e26:sum('e26'),r25:sum('r25'),e25:sum('e25')};
+  o.n26=o.r26-o.e26;o.n25=o.r25-o.e25;o.np26=o.n26/o.r26;o.np25=o.n25/o.r25;
+  const both=m.map((x,i)=>ok(x.r26)&&ok(x.r25)?i:-1).filter(i=>i>=0),bs=k=>both.reduce((t,i)=>t+(ok(m[i][k])?m[i][k]:0),0);
+  o.both=both;o.cr26=bs('r26');o.cr25=bs('r25');o.ce26=bs('e26');o.ce25=bs('e25');o.cn26=o.cr26-o.ce26;o.cn25=o.cr25-o.ce25;
+  const c=k=>num(state.calc[k]);
+  let lastRev=NaN;for(let i=11;i>=0;i--)if(ok(m[i].r26)){lastRev=m[i].r26;break}
+  const T=c('T'),M=c('margin')/100,mem=c('members'),rev0=ok(c('rev0'))?c('rev0'):lastRev;
+  const avg=rev0/mem,nv=ok(c('nv'))?c('nv'):avg,ch=ok(c('churn'))?c('churn')/100:0,l2c=c('l2c')/100,cpl=c('cpl');
+  const rro=(ok(c('rroL'))?c('rroL'):0)*(ok(c('rroC'))?c('rroC')/100:0);
+  Object.assign(o,{T,M,mem,rev0,nv,ch,l2c,cpl,rro,avg,lastRev});
+  const have=m.filter(x=>ok(x.r26)).length,avg26=have?o.r26/have:NaN;
+  o.mode=state.calc.mode==='ramp'?'ramp':'pct';o.have=have;o.notes=[];o.warn='';
+  const base=m.map(x=>ok(x.r26)?x.r26:ok(avg26)?avg26:rev0);
+  const baseTot=base.every(ok)?base.reduce((a,b)=>a+b,0):NaN;
+  o.base=base;o.baseTot=baseTot;
+  if(!ok(T)){o.mt=MONTHS.map(()=>NaN);o.growth=NaN}
+  else if(o.mode==='pct'){
+    if(ok(baseTot)&&baseTot>0){const g=T/baseTot-1;o.growth=g;o.mt=base.map(b=>b*(1+g));
+      o.notes.push(g>=0?`Every month is ${pct(g)} higher than the same month in 2026.`:`Every month is ${pct(-g)} lower than the same month in 2026.`);
+      if(have&&have<12)o.notes.push(`You have ${have} of 12 months of 2026 filled in, so I used your average (${money(avg26)}) for the rest. Fill in all 12 in step 1 for the real seasons.`);
+      if(!have)o.notes.push(`No 2026 months yet, so every month starts from your monthly revenue today. Fill in step 1 for the real seasons.`);
+    }else{o.mt=MONTHS.map(()=>T/12);o.growth=NaN;o.notes.push('Add your 2026 months in step 1, or your monthly revenue today, so this can build on your real numbers. For now it splits the target evenly.')}
+  }else{
+    const D=ok(m[11].r26)?m[11].r26:ok(lastRev)?lastRev:rev0;
+    if(ok(D)){const k=(T-12*D)/78;o.mt=MONTHS.map((_,i)=>D+k*(i+1));o.step=k;o.growth=ok(baseTot)&&baseTot>0?T/baseTot-1:NaN;
+      o.notes.push(`Starts from ${money(D)} (${ok(m[11].r26)?'December 2026':ok(lastRev)?'your latest 2026 month':'your monthly revenue today'}) and ${k>=0?'adds':'drops'} ${money(Math.abs(k))} a month, every month, to land on ${money(T)} for the year.`);}
+    else{o.mt=MONTHS.map(()=>T/12);o.growth=NaN;o.notes.push('Add December 2026 in step 1, or your monthly revenue today, so the climb has a starting point. For now it splits the target evenly.')}
+  }
+  if(ok(T)&&ok(rev0)&&T<rev0*12*0.9)o.warn=`Heads up: ${money(T)} for all of 2027 is less than you bring in now. ${money(rev0)} a month is about ${money(rev0*12)} a year. Put in the full year's revenue goal (you can type 1.2M or 850k).`;
+  o.dec=o.mt[11];o.gap=o.dec-rev0;
+  o.newpm=((o.gap+ch*12*rev0)/nv)/12;
+  if(ok(o.newpm)&&o.newpm<0)o.newpm=0;
+  o.paid=ok(o.newpm)?Math.max(0,o.newpm-rro):NaN;
+  o.rroUsed=ok(o.newpm)?Math.min(o.newpm,rro):NaN;
+  o.leads=o.paid/l2c;o.spend=o.leads*cpl;
+  if(ok(o.paid)&&o.paid===0){o.leads=0;o.spend=0}
+  o.profit=T*M;o.expb=T-o.profit;
+  o.plan=[];let prev=mem;
+  for(let i=0;i<12;i++){
+    const need=mem+(o.mt[i]-rev0)/nv,churned=prev*ch,add=Math.max(0,need+churned-prev);
+    const fr=Math.min(add,rro),pm=add-fr,ld=pm>0?pm/l2c:0,sp=ld*cpl;
+    o.plan.push({target:o.mt[i],need,churned,add,fr,leads:ld,spend:pm>0?sp:0});
+    prev=ok(need)?need:prev;
+  }
+  o.planOk=ok(o.plan[0].need);
+  return o;
+}
+function put(k,v,cls){for(const el of document.querySelectorAll(`[data-o="${k}"]`)){el.textContent=v;el.classList.remove('pos','neg');if(cls)el.classList.add(cls)}}
+const tone=x=>ok(x)?(x>=0?'pos':'neg'):'';
+function recompute(){
+  const o=compute();
+  {const t=taCompute(),hr=x=>(Math.round(x*10)/10)+' hrs';for(const k of ['keep','sys','grow','del']){put('taq-'+k,hr(t.q[k][0])+' a week');put('taq-'+k+'-l',t.q[k][1].join(', '))}
+   put('ta-total',Math.round(t.total*10)/10);put('ta-free',Math.round(t.free*10)/10);put('ta-cost',money(t.cost));put('ta-train',ok(t.train)?(Math.round(t.train*10)/10)+' hrs':'—');
+   const notes=[];if(ok(t.value)&&ok(t.cost)){const d=t.value-t.cost;notes.push(`At ${money(t.my)} an hour, the hours you'd hand off are worth ${money(t.value)} a month of your time, against ${money(t.cost)} to pay someone. That's ${d>=0?money(d)+' a month in your favor':money(-d)+' a month more than your time is worth'}.`)}
+   if(ok(t.train)&&t.free>0)notes.push(`Training takes about ${Math.round(t.train*10)/10} hours once and gives back ${Math.round(t.free*10)/10} hours a week, so it pays for itself in about ${Math.max(1,Math.ceil(t.train/t.free))} week${Math.ceil(t.train/t.free)>1?'s':''}.`);
+   put('ta-note',notes.join(' '));
+   const sc=state.timeAudit.rows.map((r,i)=>({i,r,v:taScore(r)}));
+   sc.forEach(({i,v})=>{const el=document.querySelector(`[data-o="tasc-${i}"]`);if(el){el.textContent=ok(v)?v:'—';el.classList.toggle('hi',ok(v)&&v>=60);el.classList.toggle('mid',ok(v)&&v>=35&&v<60)}});
+   const top=sc.filter(x=>ok(x.v)&&x.v>=35&&clean(x.r.task)).sort((a,b)=>b.v-a.v).slice(0,5);
+   $('ta-order-wrap').hidden=!top.length;$('ta-order').innerHTML=top.map(x=>`<li>${esc(clean(x.r.task))}: <b>${x.v}</b>, ${num(x.r.hours)} hrs a week${ok(num(x.r.rate))?`, about ${money(num(x.r.hours)*num(x.r.rate)*52/12)} a month to pay someone`:''}${ok(num(x.r.train))&&num(x.r.hours)>0?`, training pays back in ${(w=>w<1?'under a week':Math.round(w)+' week'+(Math.round(w)===1?'':'s'))(num(x.r.train)/num(x.r.hours))}`:''}</li>`).join('');}
+  o.m.forEach((x,i)=>{const n=x.r26-x.e26,b=x.r25-x.e25;
+    put('net'+i,money(n),tone(n));put('netp'+i,pct(n/x.r26),tone(n));put('netb'+i,money(b),tone(b));put('netpb'+i,pct(b/x.r25),tone(b));
+    put('gr'+i,growth(x.r26,x.r25),tone(x.r26-x.r25));put('ge'+i,growth(x.e26,x.e25));put('gn'+i,growth(n,b),tone(n-b));put('gnp'+i,pts(n/x.r26,b/x.r25),tone(n/x.r26-b/x.r25))});
+  put('r26',money(o.r26));put('e26',money(o.e26));put('n26',money(o.n26),tone(o.n26));put('np26',pct(o.np26,1),tone(o.n26));
+  put('r25',money(o.r25));put('e25',money(o.e25));
+  put('n25',money(o.n25),tone(o.n25));put('np25',pct(o.np25,1),tone(o.n25));
+  const cb=o.both.length>0;
+  put('dr',cb?growth(o.cr26,o.cr25):'—',tone(o.cr26-o.cr25));put('de',cb?growth(o.ce26,o.ce25):'—');put('dn',cb?growth(o.cn26,o.cn25):'—',tone(o.cn26-o.cn25));
+  put('dnp',cb?pts(o.cn26/o.cr26,o.cn25/o.cr25):'—',tone(o.cn26/o.cr26-o.cn25/o.cr25));
+  const gn=$('ygnote');if(gn){const fm=o.m.filter(x=>ok(x.r26)||ok(x.r25)).length;
+    gn.textContent=cb&&o.both.length<12&&fm>o.both.length?`Year growth compares only the ${o.both.length} month${o.both.length>1?'s':''} filled in for both years (${o.both.length===MONTHS.length?'':MONTHS[o.both[0]]+(o.both.length>1?' to '+MONTHS[o.both[o.both.length-1]]:'')}), so a missing month doesn't skew it.`:'';}
+  const cw=$('calcwarn');cw.hidden=!o.warn;cw.textContent=o.warn;$('calchow').textContent=o.notes.join(' ');
+  put('T',money(o.T));put('dec',money(o.dec));put('dec2',money(o.dec));put('gap',money(o.gap));put('growth',signed(o.growth));
+  put('newpm',cnt(o.newpm));put('newpm2',cnt(o.newpm));put('rro',ok(o.rroUsed)?o.rroUsed.toFixed(1):'—');put('paid',ok(o.paid)?o.paid.toFixed(1):'—');
+  put('leads',cnt(o.leads));put('spend',money(o.spend));put('spend2',money(o.spend));put('profit',money(o.profit));put('expb',money(o.expb));
+  const mx=Math.max(...o.mt.filter(ok),0);
+  $('mbars').innerHTML=mx?MONTHS.map((n,i)=>`<div class="b"><span>${n}</span><span class="t"><i style="width:${(o.mt[i]/mx*100).toFixed(1)}%"></i></span><span class="v">${money(o.mt[i])}</span></div>`).join(''):'';
+  $('plan').innerHTML=MONTHS.map((n,i)=>{const p=o.plan[i];return `<tr><td>${n}</td><td class="num">${money(p.target)}</td><td class="num">${ok(o.m[i].r26)?signed(p.target/o.m[i].r26-1):'—'}</td><td class="num">${o.planOk?cnt(p.need):'—'}</td><td class="num">${o.planOk&&ok(p.churned)?p.churned.toFixed(1):'—'}</td><td class="num">${o.planOk?cnt(p.add):'—'}</td><td class="num">${o.planOk?p.fr.toFixed(1):'—'}</td><td class="num">${o.planOk&&ok(p.leads)?cnt(p.leads):'—'}</td><td class="num">${o.planOk?money(p.spend):'—'}</td></tr>`}).join('');
+  const g=state.goal,gl=$('goalline');
+  if(g.statement){gl.textContent=g.statement;gl.classList.remove('empty')}else{gl.textContent='Your #1 goal shows up here once you set it in step 4.';gl.classList.add('empty')}
+  $('g-s').placeholder=g.metric==='Monthly revenue'&&ok(o.rev0)?String(Math.round(o.rev0)):g.metric==='Active members'&&ok(o.mem)?String(o.mem):'';
+  $('calc-rev0').placeholder=ok(o.lastRev)?'from step 1: '+money(o.lastRev):'your last full month';
+  $('calc-nv').placeholder=ok(o.avg)?'today\u2019s average: '+money(o.avg):'average';
+  return o;
+}
+
+/* ---------- summary for coaching ---------- */
+const clean=v=>(v==null?'':String(v).trim());
+function summary(o){
+  const n=v=>{const x=num(v);return ok(x)?x:null};
+  const r=x=>ok(x)?Math.round(x*100)/100:null;
+  const commitments=[];
+  state.okrs.forEach(ob=>ob.krs.forEach(k=>k.tasks.forEach(t=>{if(clean(t.what))commitments.push({who:clean(t.who),what:clean(t.what),when:clean(t.when)||null,objective:clean(ob.objective),keyResult:clean(k.kr)})})));
+  return{
+    gym:clean(state.gym),owner:clean(state.owner),
+    goal:{statement:clean(state.goal.statement),metric:clean(state.goal.metric),start:n(state.goal.start),target:n(state.goal.target),deadline:clean(state.goal.deadline)||null,why:clean(state.goal.why)},
+    personalGoal:{statement:clean(state.pgoal.statement),measure:clean(state.pgoal.measure),deadline:clean(state.pgoal.deadline)||null,why:clean(state.pgoal.why)},
+    timeAudit:(()=>{const t=taCompute();return{hoursPerWeek:r(t.total),handOffHoursPerWeek:r(t.free),handOffCostPerMonth:r(t.cost),trainingHours:r(t.train),ownerHourlyValue:r(t.my),items:state.timeAudit.rows.filter(x=>clean(x.task)).map(x=>({task:clean(x.task),hoursPerWeek:n(x.hours),love:x.love||null,skill:x.skill||null,handOffScore:(v=>ok(v)?v:null)(taScore(x)),payRate:n(x.rate),trainHours:n(x.train)}))}})(),
+    numbers2026:{revenue:r(o.r26),expenses:r(o.e26),net:r(o.n26),netPct:r(o.np26),revenue2025:r(o.r25)},
+    targets:{annualRevenue:r(o.T),marginPct:r(o.M),decemberMonthlyRevenue:r(o.dec),startMembers:r(o.mem),startMonthlyRevenue:r(o.rev0),newMemberValue:r(o.nv),monthlyChurn:r(o.ch),newMembersPerMonth:r(o.newpm),referralMembersPerMonth:r(o.rroUsed),adMembersPerMonth:r(o.paid),adLeadsPerMonth:r(o.leads),adSpendPerMonth:r(o.spend),monthly:o.mt.map((t,i)=>({month:i+1,revenue:r(t),members:o.planOk?r(o.plan[i].need):null}))},
+    objectives:state.okrs.filter(x=>clean(x.objective)).map(x=>({objective:clean(x.objective),keyResults:x.krs.map(k=>clean(k.kr)).filter(Boolean)})),
+    commitments,
+    doMore:state.doMore.filter(x=>clean(x.item)).map(x=>({item:clean(x.item),target:clean(x.target)})),
+    doLess:state.doLess.filter(x=>clean(x.item)).map(x=>({item:clean(x.item)})),
+    quarters:state.quarters.filter(x=>clean(x.metric)).map(x=>({metric:clean(x.metric),q1:clean(x.q1),q2:clean(x.q2),q3:clean(x.q3),q4:clean(x.q4),eoy:clean(x.eoy)})),
+    events:state.events.filter(x=>clean(x.event)).map(x=>({event:clean(x.event),date:clean(x.date)||null,prep:clean(x.prep)||null,promo:clean(x.promo)||null}))
+  };
+}
+
+/* ---------- saving ---------- */
+const ME=Math.random().toString(36).slice(2,10);
+const LS='gmm-annual-review-2027:'+location.host+location.pathname;
+let db=null,ref=null,loaded=false,canRemote=false,dirty=false,saving=false,again=false,timer=null,pendingRemote=null,lastRev=0;
+const status=(t,warn)=>{const s=$('status');s.textContent=t;s.classList.toggle('warn',!!warn)};
+function local(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function schedule(){dirty=true;local();window.claude?.hot?.snapshot?.(()=>({state,dirty}));if(!canRemote){status(db?'Saving here until your saved review loads':'Saved in this browser only',!db);return}status('Saving…');clearTimeout(timer);timer=setTimeout(save,900)}
+async function save(){
+  if(!canRemote||!ref)return;
+  if(saving){again=true;return}
+  saving=true;again=false;
+  const o=compute();lastRev=Date.now();
+  const body={schema:state.schema,year:2027,updatedAt:new Date().toISOString(),rev:lastRev,by:ME,summary:summary(o),state:JSON.parse(JSON.stringify(state))};
+  try{await ref.set(body);dirty=false;status('Saved')}
+  catch(e){
+    if(e&&e.code==='invalid_argument'){canRemote=false;status('You can view this review but not save changes here',true)}
+    else if(e&&e.code==='unavailable'){setTimeout(()=>{saving=false;save()},1500+Math.random()*1000);return}
+    else status('Couldn\u2019t save just now. Your answers are kept in this browser.',true);
+  }
+  saving=false;if(again)save();
+}
+function applyRemote(d){
+  state=merge(defaults(),d.state);
+  lastRev=d.rev||0;renderAll();local();status('Saved');
+}
+function focusedField(){const a=document.activeElement;return a&&a.matches&&a.matches('input,textarea,select')}
+addEventListener('focusout',()=>setTimeout(()=>{if(pendingRemote&&!focusedField()&&!dirty){const d=pendingRemote;pendingRemote=null;applyRemote(d)}},0));
+function useDraft(){if(dirty)return;let d=null;try{d=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}if(d){state=merge(defaults(),d);renderAll()}}
+async function connect(){
+  db=await window.claude?.use?.('db');
+  if(!db){useDraft();status('Saved in this browser only',true);return}
+  try{ref=db.doc('reviews/2027')}catch(e){db=null;status('Saved in this browser only',true);return}
+  const t=setTimeout(()=>{if(!loaded)status('Can\u2019t reach your saved review yet. Typing is kept in this browser.',true)},10000);
+  ref.onSnapshot(snap=>{
+    if(snap.metadata.fromCache&&!loaded){
+      if(snap.exists&&!dirty){const d=snap.data();if(d&&d.state)applyRemote(d)}
+      return;
+    }
+    if(!loaded){
+      loaded=true;clearTimeout(t);canRemote=true;
+      const d=snap.exists?snap.data():null;
+      if(d&&d.state){
+        if(dirty){status('This review was already saved, so I loaded the saved version',true);dirty=false}
+        applyRemote(d);
+      }else if(dirty){save()}
+      else status('Ready. Saves as you type.');
+      return;
+    }
+    if(snap.metadata.hasPendingWrites||!snap.exists)return;
+    const d=snap.data();
+    if(!d||d.by===ME||(d.rev||0)<=lastRev)return;
+    if(focusedField()||dirty||saving){pendingRemote=d;return}
+    applyRemote(d);
+  },e=>{clearTimeout(t);canRemote=false;if(!loaded)useDraft();status('Saved in this browser only',true)});
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input',e=>{
+  if(e.target.tagName==='TEXTAREA')grow(e.target);
+  const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  setP(k,e.target.value);recompute();schedule();
+});
+document.addEventListener('keydown',e=>{
+  const t=e.target,m=t&&t.dataset&&t.dataset.k&&/^headlines\.(\d+)\.text$/.exec(t.dataset.k);if(!m||e.isComposing)return;
+  const i=+m[1],H=state.headlines,focusRow=(j,end)=>{const el=$('headlines-'+j+'-text');if(el){el.focus();if(end){const n=el.value.length;el.setSelectionRange(n,n)}}};
+  if(e.key==='Enter'){e.preventDefault();
+    if(!clean(t.value))return;
+    if(H[i+1]&&!clean(H[i+1].text)){focusRow(i+1)}else{H.splice(i+1,0,{...LISTS.headlines.blank});renderList('headlines');focusRow(i+1)}
+    schedule();
+  }else if(e.key==='Backspace'&&!t.value&&H.length>1){e.preventDefault();H.splice(i,1);renderList('headlines');focusRow(Math.max(0,i-1),true);schedule()}
+  else if(e.key==='ArrowDown'&&H[i+1]){e.preventDefault();focusRow(i+1,true)}
+  else if(e.key==='ArrowUp'&&i>0){e.preventDefault();focusRow(i-1,true)}
+});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.dataset.k){setP(e.target.dataset.k,e.target.value);recompute();schedule()}});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const a=b.dataset.act,L=b.dataset.list,oi=+b.dataset.oi,ki=+b.dataset.k2;
+  if(a==='add'){state[L].push({...LISTS[L].blank});renderList(L);$(HOST[L]).querySelector('.row:last-child input, .row:last-child textarea, .ll:last-child textarea')?.focus()}
+  else if(a==='del'){state[L].splice(+b.dataset.i,1);if(!state[L].length)state[L].push({...LISTS[L].blank});renderList(L)}
+  else if(a==='addobj'){state.okrs.push(blankObj());renderOkrs();$('okr-'+(state.okrs.length-1))?.focus()}
+  else if(a==='delobj'){state.okrs.splice(oi,1);if(!state.okrs.length)state.okrs.push(blankObj());renderOkrs()}
+  else if(a==='addkr'){state.okrs[oi].krs.push(blankKr());renderOkrs();$(`kr-${oi}-${state.okrs[oi].krs.length-1}`)?.focus()}
+  else if(a==='delkr'){state.okrs[oi].krs.splice(ki,1);if(!state.okrs[oi].krs.length)state.okrs[oi].krs.push(blankKr());renderOkrs()}
+  else if(a==='addtask'){state.okrs[oi].krs[ki].tasks.push(blankTask());renderOkrs()}
+  else if(a==='deltask'){const ts=state.okrs[oi].krs[ki].tasks;ts.splice(+b.dataset.t,1);if(!ts.length)ts.push(blankTask());renderOkrs()}
+  else if(a==='fillq'){fillQuarters();return}
+  else if(a==='copy'){copyText();return}
+  else if(a==='submit'){submitReport();return}
+  else if(a==='pdf'){downloadPdf(e.target.closest('button'));return}
+  else if(a==='addta'){state.timeAudit.rows.push(blankTa());renderTa();$('ta-'+(state.timeAudit.rows.length-1)+'-task').focus();recompute()}
+  else if(a==='delta'){state.timeAudit.rows.splice(+b.dataset.i,1);if(!state.timeAudit.rows.length)state.timeAudit.rows.push(blankTa());renderTa();recompute()}
+  else if(a==='copyprompt'){const t=$('aiprompt-text').textContent,n=$('aiprompt-note');
+    const done=()=>{n.textContent='Copied. Paste it into ChatGPT or Claude with your files.'};
+    try{await navigator.clipboard.writeText(t);done()}catch(err){const r=document.createRange();r.selectNodeContents($('aiprompt-text'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');done()}catch(e2){n.textContent='Select the prompt above and copy it.'}}
+    return}
+  else if(a==='calscan'){scanGoogle();return}
+  else if(a==='addprop'){const p=calProps[+b.dataset.i];if(p){addHeadline(p.text);b.disabled=true;b.textContent='Added';renderList('headlines');schedule()}return}
+  else if(a==='addallprops'){calProps.forEach((p,i)=>{const bt=document.querySelector('#prop'+i+' button');if(bt&&!bt.disabled)addHeadline(p.text)});for(const bt of document.querySelectorAll('[data-act="addprop"]')){bt.disabled=true;bt.textContent='Added'}renderList('headlines');schedule();return}
+  else if(a==='clearprops'){calProps=[];$('calres').innerHTML='';return}
+  else if(a==='addsugg'||a==='dropsugg'){const x=state.suggested[+b.dataset.i];if(x){if(a==='addsugg'){addHeadline(x.text);x.added=true;renderList('headlines')}else x.dropped=true;renderSugg();schedule()}return}
+  else if(a==='addallsugg'||a==='dropallsugg'){const S=state.suggested||[],anyTop=S.some(x=>x&&x.top&&!x.added&&!x.dropped);for(const x of S){if(x&&!x.added&&!x.dropped){if(a==='addallsugg'){if(anyTop&&!x.top)continue;addHeadline(x.text);x.added=true}else x.dropped=true}}if(a==='addallsugg')renderList('headlines');renderSugg();schedule();return}
+  else if(a==='readpaste'){const t=$('imppaste').value;if(t.trim())showImport(readGrid(parseDelimited(t)));return}
+  else if(a==='applyimp'){applyImport();return}
+  else if(a==='cancelimp'){lastImport=null;$('impres').style.display='none';return}
+  else if(a==='undoimp'){if(undoMonths){state.months=undoMonths;undoMonths=null;renderMonths();recompute();schedule()}$('impres').style.display='none';return}
+  else return;
+  recompute();schedule();
+});
+function fillQuarters(){
+  const o=compute();
+  if(!ok(o.T)){status('Put your revenue target in step 5 first',true);return}
+  const q=i=>o.mt.slice(i*3,i*3+3).reduce((a,b)=>a+b,0);
+  const rows=[{metric:'Revenue (quarter total)',q1:money(q(0)),q2:money(q(1)),q3:money(q(2)),q4:money(q(3)),eoy:money(o.T)}];
+  if(o.planOk){const e=i=>cnt(o.plan[i].need);rows.push({metric:'Active members (end of quarter)',q1:e(2),q2:e(5),q3:e(8),q4:e(11),eoy:e(11)});
+    const s=i=>money(o.plan.slice(i*3,i*3+3).reduce((a,p)=>a+(ok(p.spend)?p.spend:0),0));
+    if(ok(o.spend))rows.push({metric:'Ad spend (quarter total)',q1:s(0),q2:s(1),q3:s(2),q4:s(3),eoy:money(o.plan.reduce((a,p)=>a+(ok(p.spend)?p.spend:0),0))});}
+  const keep=state.quarters.filter(x=>clean(x.metric)&&!rows.some(r=>r.metric===x.metric));
+  state.quarters=[...rows,...keep];renderList('quarters');schedule();
+}
+function reportText(){
+  const o=compute(),s=summary(o),L=[];
+  const add=(h,t)=>{t=clean(t);if(t)L.push(h?h+'\n'+t:t)};
+  L.push(`2027 ANNUAL REVIEW${s.gym?' | '+s.gym:''}${s.owner?' | '+s.owner:''}`);
+  if(ok(o.r26))L.push(`2026: revenue ${money(o.r26)}, expenses ${money(o.e26)}, net ${money(o.n26)} (${pct(o.np26,1)})`);
+  add('HEADLINES',state.headlines.map(h=>clean(h.text)).filter(Boolean).map(x=>'- '+x).join('\n'));
+  {const t=s.timeAudit;add('TIME AUDIT',t.items.length?t.items.map(x=>`- ${x.task}: ${x.hoursPerWeek??'?'} hrs/wk${x.love?', '+x.love+' it':''}${x.skill?', '+(x.skill==='great'?'great at it':'suck at it'):''}${x.handOffScore!=null?', hand-off score '+x.handOffScore:''}${x.payRate!=null?', $'+x.payRate+'/hr to hand off':''}${x.trainHours!=null?', '+x.trainHours+' hrs to train':''}`).join('\n')+`\nTotal ${t.hoursPerWeek??0} hrs/wk, could hand off ${t.handOffHoursPerWeek??0} hrs/wk${t.handOffCostPerMonth!=null?' for '+money(t.handOffCostPerMonth)+'/mo':''}`:'')}
+  add('WINS',state.wins);
+  add('LESSONS',state.lessons.filter(x=>clean(x.mistake)||clean(x.lesson)).map(x=>`- ${clean(x.mistake)} → ${clean(x.lesson)}`).join('\n'));
+  add('PERFECT 2027',VISION.map(([k,q])=>clean(state.vision[k])?q+'\n'+clean(state.vision[k]):'').filter(Boolean).join('\n\n'));
+  add('GOAL STORM',STORM.map(([k,q])=>clean(state.storm[k])?q+': '+clean(state.storm[k]).replace(/\n+/g,'; '):'').filter(Boolean).join('\n'));
+  const g=s.goal;add('#1 BUSINESS GOAL',[g.statement,g.metric&&`Measuring: ${g.metric}`,(g.start!=null||g.target!=null)&&`From ${g.start??'?'} to ${g.target??'?'}${g.deadline?' by '+g.deadline:''}`,g.why&&`Why: ${g.why}`].filter(Boolean).join('\n'));
+  {const pg=s.personalGoal;add('#1 PERSONAL GOAL',[pg.statement,pg.measure&&`How I'll know: ${pg.measure}`,pg.deadline&&`By ${pg.deadline}`,pg.why&&`Why: ${pg.why}`].filter(Boolean).join('\n'))}
+  if(ok(o.T))L.push(`TARGETS\nRevenue ${money(o.T)} (${signed(o.growth)} vs 2026), December ${money(o.dec)}/mo\nNew members a month: ${cnt(o.newpm)} | ad leads: ${cnt(o.leads)} | ad spend: ${money(o.spend)}/mo\nProfit target ${money(o.profit)}, expense budget ${money(o.expb)}`);
+  add('OKRS',state.okrs.filter(x=>clean(x.objective)).map(x=>`Objective: ${clean(x.objective)}\n`+x.krs.filter(k=>clean(k.kr)).map(k=>`  KR: ${clean(k.kr)}\n`+k.tasks.filter(t=>clean(t.what)).map(t=>`    - ${clean(t.who)||'?'}: ${clean(t.what)}${t.when?' by '+t.when:''}`).join('\n')).join('\n')).join('\n\n'));
+  add('DO MORE OF',state.doMore.filter(x=>clean(x.item)).map(x=>`- ${clean(x.item)}${clean(x.target)?' | target: '+clean(x.target):''}${clean(x.tactic)?' | tactic: '+clean(x.tactic):''}`).join('\n'));
+  add('DO LESS OF',state.doLess.filter(x=>clean(x.item)).map(x=>`- ${clean(x.item)}${clean(x.barriers)?' | barriers: '+clean(x.barriers):''}`).join('\n'));
+  add('HARD QUESTIONS',HARD.map(([k,q])=>clean(state.prompts[k])?q+'\n'+clean(state.prompts[k]):'').filter(Boolean).join('\n\n'));
+  add('BY QUARTER',s.quarters.map(x=>`${x.metric}: Q1 ${x.q1} | Q2 ${x.q2} | Q3 ${x.q3} | Q4 ${x.q4} | EOY ${x.eoy}`).join('\n'));
+  add('EVENTS',s.events.map(x=>`- ${x.event}${x.date?' on '+x.date:''}${x.prep?', prep '+x.prep:''}${x.promo?', promo '+x.promo:''}`).join('\n'));
+  add('NOTES',state.notes);
+  return L.join('\n\n');
+}
+function copyText(){
+  const txt=reportText(),out=$('copyout');out.value=txt;
+  navigator.clipboard?.writeText(txt).then(()=>{$('copymsg').textContent='Copied. Paste it anywhere.'},()=>{out.style.display='block';out.select();$('copymsg').textContent='Select the text below and copy it.'})
+    ??(out.style.display='block',$('copymsg').textContent='Select the text below and copy it.');
+}
+
+/* ---------- PDF ---------- */
+let jspdfP=null;
+function loadPdfLib(){if(window.jspdf)return Promise.resolve(window.jspdf);
+  return jspdfP||(jspdfP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='jspdf.umd.min.js';sc.onload=()=>window.jspdf?res(window.jspdf):rej(new Error('no jspdf'));sc.onerror=()=>{jspdfP=null;rej(new Error('load'))};document.head.appendChild(sc)}))}
+const pdfSafe=t=>String(t??'').replace(/[\u2018\u2019\u02bc]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2192/g,'->').replace(/\u2026/g,'...').replace(/\u00a0/g,' ').replace(/[^\x09\x0a\x0d\x20-\x7e\u00a1-\u00ff]/g,'');
+async function buildPdf(){
+  const {jsPDF}=await loadPdfLib(),doc=new jsPDF({unit:'pt',format:'letter'});
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=54,TW=W-2*M;
+  const s=summary(compute()),txt=reportText();
+  let y=0;
+  const head=()=>{doc.setFillColor(17,17,17);doc.rect(0,0,W,64,'F');doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(255,222,0);doc.text('GYM MEMBER MACHINE',M,40);
+    doc.setFontSize(10);doc.setTextColor(255,255,255);doc.text('2027 ANNUAL REVIEW',W-M,40,{align:'right'});y=96};
+  const need=h=>{if(y+h>H-54){doc.addPage();head()}};
+  head();
+  doc.setFont('helvetica','bold');doc.setFontSize(22);doc.setTextColor(17,17,17);
+  doc.splitTextToSize(pdfSafe(s.gym||'My 2027 annual review'),TW).forEach(l=>{need(28);doc.text(l,M,y);y+=28});
+  if(s.owner){doc.setFont('helvetica','normal');doc.setFontSize(12);doc.setTextColor(90,90,90);need(18);doc.text(pdfSafe(s.owner),M,y);y+=18}
+  doc.setDrawColor(56,182,255);doc.setLineWidth(3);doc.line(M,y,W-M,y);y+=24;
+  const blocks=txt.split(/\n{2,}/).slice(1);
+  for(const b of blocks){
+    const lines=b.split('\n'),h0=lines[0],isH=/^[A-Z0-9#&' \-|.,:]+$/.test(h0)&&h0.length<90&&/[A-Z]/.test(h0);
+    if(isH){need(40);y+=6;doc.setFillColor(255,222,0);doc.rect(M,y-11,5,15,'F');doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(17,17,17);doc.text(pdfSafe(h0),M+12,y);y+=20}
+    doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(34,34,34);
+    for(const ln of (isH?lines.slice(1):lines)){
+      const ind=(ln.match(/^\s*/)[0].length)*4;
+      const parts=doc.splitTextToSize(pdfSafe(ln.trim())||' ',TW-ind);
+      for(const pt of parts){need(15);doc.text(pt,M+ind,y);y+=14.5}
+    }
+    y+=8;
+  }
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(140,140,140);doc.text(`Page ${i} of ${n}`,W-M,H-28,{align:'right'});doc.text('gymmembermachine.com',M,H-28)}
+  const fname='2027-annual-review'+(s.gym?'-'+s.gym.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40):'')+'.pdf';
+  return {doc,fname};
+}
+async function downloadPdf(btn,msgEl){
+  const m=msgEl||$('copymsg');if(btn)btn.disabled=true;m.style.color='';m.textContent='Making your PDF…';
+  try{const {doc,fname}=await buildPdf();doc.save(fname);m.textContent='Your PDF downloaded.';return {doc,fname}}
+  catch(e){m.style.color='var(--red,#ff6b6b)';m.textContent="The PDF didn't build here. Use Copy it as text instead.";return null}
+  finally{if(btn)btn.disabled=false}
+}
+
+/* ---------- save & email ---------- */
+async function submitReport(){
+  const m=$('submitmsg'),c=state.contact||{},em=clean(c.email);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.style.color='var(--red,#ff6b6b)';m.textContent='Add the email you want it sent to.';$('sb-email').focus();return}
+  const b=document.querySelector('[data-act="submit"]');b.disabled=true;m.style.color='';m.textContent='Making your PDF…';
+  let pdf=null,fname=null;
+  try{const r=await buildPdf();fname=r.fname;pdf=r.doc.output('datauristring').split(',')[1];r.doc.save(fname)}catch(e){pdf=null}
+  const o=compute(),q=new URLSearchParams(location.search);
+  const body={form:'gmm-annual-review-2027',submittedAt:new Date().toISOString(),contactId:q.get('cid')||null,name:clean(c.name),email:em,
+    gym:summary(o).gym||null,summary:summary(o),text:reportText(),state,pdfBase64:pdf,pdfName:fname};
+  m.textContent='Sending…';
+  try{const r=await fetch(SUBMIT_URL,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(body)})});
+    if(!r.ok)throw new Error(r.status);
+    state.lastSent=body.submittedAt;schedule();m.style.color='var(--yellow)';m.textContent=`Saved.${pdf?' Your PDF downloaded, and':''} it's on its way to ${em}.`}
+  catch(e){m.style.color='var(--red,#ff6b6b)';m.textContent="That didn't go through. Check your connection and try again, or download the PDF above."}
+  finally{b.disabled=false}
+}
+
+/* ---------- import a P&L ---------- */
+const MRX=/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:[\s\-\/,']+(\d{2,4}))?$/i;
+const MN=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function monthOf(v){
+  const t=String(v??'').trim().replace(/\s+/g,' ');if(!t)return null;
+  let m=t.match(MRX);
+  if(m){let y=m[2]?+m[2]:null;if(y!=null&&y<100)y+=2000;return{m:MN.indexOf(m[1].toLowerCase().slice(0,3)),y}}
+  m=t.match(/^(\d{1,2})[\/\-](\d{4})$/);if(m&&+m[1]>=1&&+m[1]<=12)return{m:+m[1]-1,y:+m[2]};
+  m=t.match(/^(\d{4})[\/\-](\d{1,2})(?:[\/\-]\d{1,2})?$/);if(m&&+m[2]>=1&&+m[2]<=12)return{m:+m[2]-1,y:+m[1]};
+  m=t.match(/^(\d{1,2})\/1\/(\d{2,4})$/);if(m&&+m[1]<=12){let y=+m[2];if(y<100)y+=2000;return{m:+m[1]-1,y}}
+  return null;
+}
+function money2(v){
+  let t=String(v??'').trim();if(!t||t==='-'||t==='—')return NaN;
+  const neg=/^\(.*\)$/.test(t)||/^-/.test(t)||/-$/.test(t);
+  const x=parseFloat(t.replace(/[^0-9.]/g,''));
+  return isFinite(x)?(neg?-x:x):NaN;
+}
+const RX={
+  rev:[/^total\s+(income|revenue|revenues|sales|trading income)$/i,/^(gross\s+)?(revenue|revenues|sales|income)$/i,/^total\s+operating\s+(income|revenue)$/i],
+  net:[/^net\s+(income|profit|earnings)(\s*\(loss\))?$/i,/^net\s+profit\s*\/\s*\(?loss\)?$/i,/^net\s+(income|profit)\s+\(loss\)$/i],
+  exp:[/^total\s+(operating\s+)?expenses$/i,/^(operating\s+)?expenses$/i],
+  cogs:[/^total\s+cost\s+of\s+(goods\s+sold|sales|revenue)$/i]
+};
+const pick=(labels,list)=>{for(const r of list){const i=labels.findIndex(l=>r.test(l));if(i>=0)return i}return -1};
+const pickLast=(labels,list)=>{for(const r of list){for(let i=labels.length-1;i>=0;i--)if(r.test(labels[i]))return i}return -1};
+function readGrid(rows){
+  rows=rows.map(r=>(r||[]).map(c=>c==null?'':String(c)));
+  let hdr=-1,cols=[];
+  for(let i=0;i<Math.min(rows.length,40)&&hdr<0;i++){
+    const c=[];rows[i].forEach((v,j)=>{const m=monthOf(v);if(m)c.push({j,...m})});
+    if(c.length>=3){hdr=i;cols=c}
+  }
+  const series={};const found={};
+  const put=(y,m,k,v)=>{(series[y]??={r:Array(12).fill(NaN),e:Array(12).fill(NaN),n:Array(12).fill(NaN),x:Array(12).fill(NaN),c:Array(12).fill(NaN)})[k][m]=v};
+  if(hdr>=0){
+    const body=rows.slice(hdr+1);
+    const labels=body.map(r=>(r.find((v,j)=>j<3&&v.trim()&&!isFinite(money2(v)))||'').trim().replace(/\s+/g,' ').replace(/:$/,''));
+    const ri=pick(labels,RX.rev),ni=pickLast(labels,RX.net),ei=pick(labels,RX.exp),ci=pick(labels,RX.cogs);
+    if(ri<0)return{error:'I couldn\u2019t find a total revenue or total income row. Check that the export has a line called Total Income or Total Revenue.'};
+    found.rev=labels[ri];if(ni>=0)found.net=labels[ni];if(ei>=0)found.exp=labels[ei];if(ci>=0)found.cogs=labels[ci];
+    for(const c of cols){
+      const y=c.y??'?';
+      put(y,c.m,'r',money2(body[ri][c.j]));
+      if(ni>=0)put(y,c.m,'n',money2(body[ni][c.j]));
+      if(ei>=0)put(y,c.m,'x',money2(body[ei][c.j]));
+      if(ci>=0)put(y,c.m,'c',money2(body[ci][c.j]));
+    }
+  }else{
+    let first=-1;const mrows=[];
+    rows.forEach((r,i)=>{const m=monthOf(r[0]);if(m){mrows.push({i,...m});if(first<0)first=i}});
+    if(mrows.length<3)return{error:'I couldn\u2019t find months in what you gave me. It needs one column (or row) per month, like Jan 2026, Feb 2026 and so on.'};
+    const head=(rows[first-1]||[]).map(v=>v.trim().replace(/\s+/g,' '));
+    const ri=pick(head,RX.rev),ni=pickLast(head,RX.net),ei=pick(head,RX.exp),ci=pick(head,RX.cogs);
+    if(ri<0)return{error:'I found months but no revenue column. Label the column Revenue or Total Income and try again.'};
+    found.rev=head[ri];if(ni>=0)found.net=head[ni];if(ei>=0)found.exp=head[ei];if(ci>=0)found.cogs=head[ci];
+    for(const m of mrows){const r=rows[m.i],y=m.y??'?';put(y,m.m,'r',money2(r[ri]));if(ni>=0)put(y,m.m,'n',money2(r[ni]));if(ei>=0)put(y,m.m,'x',money2(r[ei]));if(ci>=0)put(y,m.m,'c',money2(r[ci]))}
+  }
+  for(const y in series){const s=series[y];
+    s.e=s.r.map((r,i)=>ok(s.n[i])&&ok(r)?r-s.n[i]:ok(s.x[i])?s.x[i]+(ok(s.c[i])?s.c[i]:0):NaN);}
+  found.how=found.net?`expenses = ${found.rev} minus ${found.net}, so cost of goods and other expenses are included`:found.exp?`expenses from ${found.exp}${found.cogs?' plus '+found.cogs:''}`:'no expense row found, so only revenue';
+  return{series,found};
+}
+function parseDelimited(text){
+  const d=text.includes('\t')?'\t':',';const out=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch==='"')q=true;else if(ch===d){row.push(cur);cur=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);out.push(row);row=[];cur=''}
+    else cur+=ch}
+  if(cur||row.length){row.push(cur);out.push(row)}
+  return out;
+}
+let lastImport=null,undoMonths=null;
+function loadXlsx(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=()=>res(window.XLSX);sc.onerror=()=>rej(new Error('load'));document.head.appendChild(sc)})}
+function showImport(res){
+  const box=$('impres');box.style.display='block';
+  if(res.error){box.innerHTML=`<p class="neg" style="margin:0">${esc(res.error)}</p>`;lastImport=null;return}
+  lastImport=res;
+  const ys=Object.keys(res.series);
+  const known=ys.filter(y=>y==='2026'||y==='2025'),unknown=ys.includes('?');
+  const other=ys.filter(y=>y!=='?'&&!known.includes(y));
+  let opts='';
+  if(unknown)opts=`<div class="field" style="max-width:280px;margin-top:10px"><label for="impyear">These numbers are for</label><select id="impyear"><option value="2026">2026</option><option value="2025">2025</option></select></div>`;
+  const show=unknown?['?']:known;
+  if(!show.length){box.innerHTML=`<p class="neg" style="margin:0">I found months for ${esc(other.join(', '))}, but this review only uses 2026 and 2025.</p>`;lastImport=null;return}
+  const tbl=y=>{const s=res.series[y];return `<h3 style="margin-top:12px">${y==='?'?'Months found':esc(y)}</h3><div class="scroll"><table><thead><tr><th>Month</th>${MONTHS.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody><tr><td>Revenue</td>${s.r.map(v=>`<td class="num">${money(v)}</td>`).join('')}</tr><tr><td>Expenses</td>${s.e.map(v=>`<td class="num">${money(v)}</td>`).join('')}</tr></tbody></table></div>`};
+  box.innerHTML=`<p style="margin:0"><b>Here's what I found.</b> Revenue from "${esc(res.found.rev)}"; ${esc(res.found.how)}.${other.length?` I left out ${esc(other.join(', '))}.`:''}</p>${show.map(tbl).join('')}${opts}<div class="acts"><button class="main" data-act="applyimp">Fill in these numbers</button><button data-act="cancelimp">Cancel</button></div><p class="hint">Anything already typed for these months gets replaced. You can undo it right after.</p>`;
+}
+async function importFile(f){
+  const box=$('impres');box.style.display='block';box.textContent='Reading '+f.name+'…';
+  try{
+    let rows;
+    if(/\.(xlsx|xls)$/i.test(f.name)){
+      const X=await loadXlsx();const wb=X.read(await f.arrayBuffer(),{type:'array'});
+      let best=null;
+      for(const n of wb.SheetNames){const r=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''});const g=readGrid(r);if(!g.error){best=g;break}if(!best)best=g}
+      showImport(best);return;
+    }
+    rows=parseDelimited(await f.text());showImport(readGrid(rows));
+  }catch(e){box.innerHTML='<p class="neg" style="margin:0">I couldn\u2019t read that file. Try saving it as CSV, or copy the rows and paste them instead.</p>'}
+}
+$('impfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)importFile(f);e.target.value=''});
+function applyImport(){
+  if(!lastImport)return;
+  undoMonths=JSON.parse(JSON.stringify(state.months));
+  const map={};
+  for(const y in lastImport.series){const yy=y==='?'?($('impyear')?.value||'2026'):y;if(yy==='2026'||yy==='2025')map[yy]=lastImport.series[y]}
+  let n=0;
+  for(const y in map){const s=map[y],rk=y==='2026'?'r26':'r25',ek=y==='2026'?'e26':'e25';
+    for(let i=0;i<12;i++){if(ok(s.r[i])){state.months[i][rk]=String(Math.round(s.r[i]*100)/100);n++}if(ok(s.e[i]))state.months[i][ek]=String(Math.round(s.e[i]*100)/100)}}
+  renderMonths();recompute();schedule();
+  $('impres').innerHTML=`<p style="margin:0"><b>Done.</b> Filled ${n} month${n===1?'':'s'} of revenue and expenses below. Check them against your P&amp;L.</p><div class="acts"><button data-act="undoimp">Undo import</button></div>`;
+  lastImport=null;
+}
+
+/* ---------- calendar headlines ---------- */
+const KEY=/\b(hire[ds]?|hiring|interview|onboard\w*|new coach|last day|launch\w*|grand opening|open house|challenge|kickoff|kick-off|event|party|workshop|seminar|retreat|summit|conference|expo|certif\w*|vacation|trip|travel|flight|holiday|off-?site|move|moving|closing|renovat\w*|remodel\w*|lease|contract|signing|photo ?shoot|video ?shoot|podcast|bank|lender|loan|accountant|cpa|lawyer|attorney|audit|competition|race|fundraiser|charity|anniversary|promo\w*|sale|referral|bring a friend|member appreciation|town hall)\b/i;
+const ROUT=/\b(lunch|1-1|1:1|1on1|one on one|standup|stand-up|sync|check-?in|focus|block|busy|hold|gym time|workout|lift|commute|pickup|drop ?off|reminder)\b/i;
+const PRIV=/\b(doctor|dr\.?|dentist|therap\w*|counsel\w*|clinic|hospital|surgery|medical|ob-?gyn|pt appt|physical therapy|vet)\b/i;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=d=>{const [y,m,dd]=d.split('-');return MON[+m-1]+' '+(+dd)};
+function dayDiff(a,b){return Math.round((Date.UTC(...b.split('-').map((x,i)=>i===1?x-1:+x))-Date.UTC(...a.split('-').map((x,i)=>i===1?x-1:+x)))/864e5)}
+function condense(evs){
+  const series={},singles=[];
+  for(const e of evs){
+    if(!e.title||!e.start||!e.start.startsWith('2026'))continue;
+    if(PRIV.test(e.title))continue;
+    if(e.series){(series[e.series]??=[]).push(e)}else singles.push(e);
+  }
+  const items=singles.map(e=>({...e,count:1}));
+  for(const k in series){const a=series[k].sort((x,y)=>x.start<y.start?-1:1);items.push({...a[0],count:a.length,last:a[a.length-1].start,rec:true})}
+  for(const it of items){
+    let s=0;
+    if(it.allDay)s+=2;if(it.days>1)s+=3;if(it.guests>=5)s+=2;if(it.guests>=15)s+=2;
+    if(KEY.test(it.title))s+=3;if(ROUT.test(it.title))s-=3;
+    if(it.rec){s-=1;if(it.start>'2026-01-20'&&it.count>=3)s+=2;if(it.last&&it.last<'2026-11-30'&&it.count>=3)s+=1}
+    it.score=s;
+  }
+  return items.sort((a,b)=>b.score-a.score||(a.start<b.start?-1:1));
+}
+function describe(it){
+  const bits=[];
+  if(it.days>1)bits.push(it.days+' days');else if(it.allDay)bits.push('all day');
+  if(it.guests>=5)bits.push(it.guests+' people');
+  if(it.rec&&it.count>=3)bits.push(`repeated ${it.count} times from ${fmtD(it.start)}${it.last?' to '+fmtD(it.last):''}`);
+  return bits.join(', ');
+}
+function heuristicPicks(items){
+  return items.filter(i=>i.score>=2).slice(0,15).sort((a,b)=>a.start<b.start?-1:1).map(i=>({text:`${fmtD(i.start)}: ${i.title}`,why:describe(i)}));
+}
+async function aiPicks(items){
+  const sample=await window.claude?.use?.('sample');if(!sample)return null;
+  const list=items.filter(i=>i.score>=-1).slice(0,350).sort((a,b)=>a.start<b.start?-1:1).map(i=>`${i.start} | ${i.title.slice(0,90)}${describe(i)?' | '+describe(i):''}`).join('\n');
+  const prompt=`You are helping the owner of an independent gym do their 2026 annual review. Below are events from their 2026 calendar, one per line: date | title | notes. Pick 8 to 15 "calendar headlines": the things that shaped their year. Look for big events and promotions, hires, departures and new staff routines, launches, trips and time off, renovations or moves, important meetings (bank, accountant, lawyer, partners), stretches that look overloaded, and new or dropped recurring habits. Skip routine meetings, workouts and anything personal or medical. Write each headline as one short plain line that starts with the month, like "Mar: Ran the spring challenge, 2 weeks". Add a few words on why it matters. Answer only with JSON: {"headlines":[{"text":"...","why":"..."}]}.\n\nEVENTS:\n${list}`;
+  const r=await sample.json(prompt,{modelTier:'default'});
+  const h=r&&Array.isArray(r.headlines)?r.headlines:null;
+  return h?h.filter(x=>x&&x.text).slice(0,20).map(x=>({text:String(x.text).slice(0,160),why:String(x.why||'').slice(0,160)})):null;
+}
+let calProps=[];
+function showProps(src,picks){
+  calProps=picks;const box=$('calres');
+  if(!picks.length){box.innerHTML='<p class="hint">I didn\u2019t find anything that stands out. Add your headlines by hand below.</p>';return}
+  box.innerHTML=`<p style="margin:10px 0 6px"><b>Ideas from your calendar</b> <span class="hint">(${esc(src)})</span></p>`+picks.map((p,i)=>`<div class="prop" id="prop${i}"><div><div>${esc(p.text)}</div>${p.why?`<div class="hint">${esc(p.why)}</div>`:''}</div><button data-act="addprop" data-i="${i}">Add</button></div>`).join('')+`<div class="acts"><button class="main" data-act="addallprops">Add all</button><button data-act="clearprops">Clear</button></div>`;
+}
+function addHeadline(t){
+  const empty=state.headlines.findIndex(h=>!clean(h.text));
+  if(empty>=0)state.headlines[empty].text=t;else state.headlines.push({text:t});
+}
+async function propose(items,srcLabel){
+  const box=$('calres');
+  if(!items.length){box.innerHTML='<p class="hint">I didn\u2019t find any 2026 events in that.</p>';return}
+  box.innerHTML='<p class="hint">Reading '+items.length+' events…</p>';
+  let picks=null;
+  try{picks=await aiPicks(items)}catch(e){picks=null}
+  if(picks&&picks.length)showProps(srcLabel+', picked by Claude',picks);
+  else showProps(srcLabel,heuristicPicks(items));
+}
+async function scanGoogle(){
+  const box=$('calres');box.innerHTML='<p class="hint">Asking Google Calendar for your 2026 events…</p>';
+  const mcp=await window.claude?.use?.('mcp');
+  if(!mcp){box.innerHTML='<p class="hint">Google Calendar isn\u2019t available here. Upload a calendar export instead.</p>';return}
+  const evs=[];let token,size=100;
+  try{
+    for(let n=0;n<40;n++){
+      const inp={startTime:'2026-01-01T00:00:00',endTime:'2027-01-01T00:00:00',orderBy:'startTime',pageSize:size};if(token)inp.pageToken=token;
+      let r;
+      try{r=await mcp.callTool('Google Calendar','list_events',inp)}
+      catch(e){if(e&&e.code==='response_too_large'&&size>25){size=Math.floor(size/2);n--;continue}throw e}
+      const p=r.payload||{};
+      for(const e of (p.events||[])){
+        if(e.status==='cancelled')continue;
+        const me=(e.attendees||[]).find(a=>a.self);if(me&&me.responseStatus==='declined')continue;
+        const sd=e.start?.date||(e.start?.dateTime||'').slice(0,10),ed=e.end?.date||(e.end?.dateTime||'').slice(0,10);
+        evs.push({title:String(e.summary||'').trim(),start:sd,allDay:!!e.start?.date,days:e.start?.date&&ed?Math.max(1,dayDiff(sd,ed)):1,guests:(e.attendees||[]).length,series:e.recurringEventId||null});
+      }
+      token=p.nextPageToken;if(!token)break;
+      box.innerHTML='<p class="hint">Read '+evs.length+' events so far…</p>';
+    }
+  }catch(e){
+    const c=e&&e.code;
+    box.innerHTML='<p class="hint">'+(c==='server_not_connected'||c==='needs_reauth'?'Google Calendar isn\u2019t connected to your Claude account. Upload a calendar export instead.':c==='not_in_manifest'?'Calendar access wasn\u2019t allowed for this page. Upload a calendar export instead.':'I couldn\u2019t read your calendar just now. Upload a calendar export instead.')+'</p>';
+    return;
+  }
+  await propose(condense(evs),'Google Calendar');
+}
+function parseIcs(text){
+  const lines=text.replace(/\r\n/g,'\n').replace(/\n[ \t]/g,'').split('\n');
+  const evs=[];let cur=null;
+  const un=v=>v.replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1').trim();
+  const dt=v=>{const m=v.match(/(\d{4})(\d{2})(\d{2})/);return m?`${m[1]}-${m[2]}-${m[3]}`:null};
+  for(const ln of lines){
+    if(ln==='BEGIN:VEVENT'){cur={guests:0};continue}
+    if(ln==='END:VEVENT'){if(cur&&!cur.cancel&&!cur.recId&&cur.start){
+        const e={title:cur.title||'',start:cur.start,allDay:!!cur.allDay,days:cur.allDay&&cur.end?Math.max(1,dayDiff(cur.start,cur.end)):1,guests:cur.guests,series:null};
+        if(cur.rrule){if(cur.start.startsWith('2026')){e.series=cur.uid||cur.title;e.rec=true;evs.push({...e});const c=cur.rrule.match(/COUNT=(\d+)/i);if(c)for(let k=1;k<Math.min(+c[1],3);k++)evs.push({...e})}}
+        else evs.push(e)}
+      cur=null;continue}
+    if(!cur)continue;
+    const i=ln.indexOf(':');if(i<0)continue;
+    const key=ln.slice(0,i).toUpperCase(),val=ln.slice(i+1);const name=key.split(';')[0];
+    if(name==='SUMMARY')cur.title=un(val);
+    else if(name==='DTSTART'){cur.start=dt(val);cur.allDay=/VALUE=DATE(?!-)/.test(key)||/^\d{8}$/.test(val.trim())}
+    else if(name==='DTEND')cur.end=dt(val);
+    else if(name==='RRULE')cur.rrule=val;
+    else if(name==='RECURRENCE-ID')cur.recId=true;
+    else if(name==='STATUS'&&/CANCELLED/i.test(val))cur.cancel=true;
+    else if(name==='UID')cur.uid=val;
+    else if(name==='ATTENDEE')cur.guests++;
+  }
+  return evs;
+}
+function loadZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=()=>res(window.JSZip);sc.onerror=()=>rej(new Error('load'));document.head.appendChild(sc)})}
+async function calFile(f){
+  const box=$('calres');box.innerHTML='<p class="hint">Reading '+esc(f.name)+'…</p>';
+  try{
+    let evs=[];
+    if(/\.zip$/i.test(f.name)){
+      const Z=await loadZip();const z=await Z.loadAsync(await f.arrayBuffer());
+      const files=Object.values(z.files).filter(x=>!x.dir&&/\.ics$/i.test(x.name)&&!/holiday|birthday|contacts|#/i.test(x.name));
+      for(const x of files)evs=evs.concat(parseIcs(await x.async('string')));
+    }else evs=parseIcs(await f.text());
+    await propose(condense(evs),'your calendar file');
+  }catch(e){box.innerHTML='<p class="hint">I couldn\u2019t read that file. It should be the .zip from Google Calendar or an .ics file.</p>'}
+}
+$('calfile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)calFile(f);e.target.value=''});
+(async()=>{const m=await window.claude?.use?.('mcp');if(m)$('calscan').hidden=false;const s=await window.claude?.use?.('sample');$('calnote').textContent=s?'Your calendar isn\u2019t saved here, only the headlines you add. To pick the headlines, event titles and dates go to Claude under your own account.':'Your calendar isn\u2019t saved here, only the headlines you add. It\u2019s read in your browser.'})();
+
+/* ---------- boot ---------- */
+function start(h){
+  if(h&&h.state){state=merge(defaults(),h.state);dirty=!!h.dirty}
+  renderAll();
+  window.claude?.hot?.snapshot?.(()=>({state,dirty}));
+  connect().catch(()=>status('Saved in this browser only',true));
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
